@@ -124,7 +124,7 @@ class Patch:
         pVersion: re.Pattern[str] = re.compile(r"\d+(\.\d+)+")
         return bool(pVersion.fullmatch(s))
 
-def FindPostPatch(patch: Patch, patchList: list[Patch], include: bool = False) -> str: #二分查找某个版本号在CommunityDragon数据库的后一个版本（Binary search for the successive patch of a given patch in the patch list archived in CommunityDragon database）
+def FindPostPatch(patch: Patch, patchList: list[Patch], include: bool = False, log: Optional[LogManager] = None, verbose: bool = True) -> str: #二分查找某个版本号在CommunityDragon数据库的后一个版本（Binary search for the successive patch of a given patch in the patch list archived in CommunityDragon database）
     '''
     从一个版本对象列表中找到某个版本的后继版本。<br>Find a patch's successive patch among a list.
     
@@ -134,15 +134,22 @@ def FindPostPatch(patch: Patch, patchList: list[Patch], include: bool = False) -
     :type patchList: list[Patch]
     :param include: 在遇到相同的版本时，是否返回。默认为假。<br>When a same patch is encountered, whether to return it. False by default.
     :type include: bool
+    :param log: 日志管理对象。如果未指定，则使用传统的输入和打印函数。<br>A LogManager object. If unspecified, traditional `input` and `print` functions will be used instead.
+    :type log: LogManager
+    :param verbose: 日志管理对象的`logPrint`方法的参数之一，表示是否开启终端输出。如果值为真，则在终端输出提示，否则只输出到日志中。默认为真。<br>One of parameters of `logPrint` method of a LogManager object, which means whether to enable terminal output. If the value is True, hints will be printed into terminal, otherwise they'll only be output to log. True by default.
+    :type verbose: bool
     :return: 待寻找的版本对象的后继版本字符串。<br>A string of the successive patch of the queried `Patch` object.
     :rtype: str
     '''
+    if log is None:
+        log = LogManager()
+    logPrint = log.logPrint
     leftIndex: int = 0
     rightIndex: int = len(patchList) - 1
     count: int = 0 #函数调试阶段的保护机制（A protecion mechanism during rebugging this function）
     while leftIndex < rightIndex:
         mid: int = (leftIndex + rightIndex) // 2
-        # print("[" + str(count) + "]", leftIndex, mid, rightIndex)
+        # logPrint("[" + str(count) + "]", leftIndex, mid, rightIndex, verbose = verbose)
         count += 1
         if patchList[mid] > patch:
             rightIndex = mid - 1
@@ -154,15 +161,15 @@ def FindPostPatch(patch: Patch, patchList: list[Patch], include: bool = False) -
             else:
                 leftIndex = mid + 1
         if count >= 15:
-            print("程序即将进入死循环！请检查算法！\nThe program is stepping into a dead loop! Please check the algorithm!")
+            logPrint("程序即将进入死循环！请检查算法！\nThe program is stepping into a dead loop! Please check the algorithm!", verbose = verbose)
             return "NaN"
     if patchList[leftIndex] > patch:
         return str(patchList[leftIndex])
     else:
-        print("后继版本不存在。将返回测试版本。\nThe successive version doesn't exist. Public Beta version will be returned.")
+        logPrint("后继版本不存在。将返回测试版本。\nThe successive version doesn't exist. Public Beta version will be returned.", verbose = verbose)
         return "pbe"
 
-def FindPrevPatch(patch: Patch, patchList: list[Patch], include: bool = False) -> str: #二分查找某个版本号在CommunityDragon数据库的前一个版本（Binary search for the precedent patch of a given patch in the patch list archived in CommunityDragon database）
+def FindPrevPatch(patch: Patch, patchList: list[Patch], include: bool = False, log: Optional[LogManager] = None, verbose: bool = True) -> str: #二分查找某个版本号在CommunityDragon数据库的前一个版本（Binary search for the precedent patch of a given patch in the patch list archived in CommunityDragon database）
     '''
     从一个版本对象列表中找到某个版本的前驱版本。<br>Find a patch's predecessive patch among a list.
     
@@ -172,16 +179,23 @@ def FindPrevPatch(patch: Patch, patchList: list[Patch], include: bool = False) -
     :type patchList: list[Patch]
     :param include: 在遇到相同的版本时，是否返回。默认为假。<br>When a same patch is encountered, whether to return it. False by default.
     :type include: bool
+    :param log: 日志管理对象。如果未指定，则使用传统的输入和打印函数。<br>A LogManager object. If unspecified, traditional `input` and `print` functions will be used instead.
+    :type log: LogManager
+    :param verbose: 日志管理对象的`logPrint`方法的参数之一，表示是否开启终端输出。如果值为真，则在终端输出提示，否则只输出到日志中。默认为真。<br>One of parameters of `logPrint` method of a LogManager object, which means whether to enable terminal output. If the value is True, hints will be printed into terminal, otherwise they'll only be output to log. True by default.
+    :type verbose: bool
     :return: 待寻找的版本对象的前驱版本字符串。<br>A string of the predecessive patch of the queried `Patch` object.
     :rtype: str
     '''
+    if log is None:
+        log = LogManager()
+    logPrint = log.logPrint
     leftIndex: int = 0
     rightIndex: int = len(patchList) - 1
     count: int = 0 #函数调试阶段的保护机制（A protecion mechanism during rebugging this function）
     while leftIndex < rightIndex:
         count += 1
         mid = (leftIndex + rightIndex) // 2
-        # print("[" + str(count) + "]", leftIndex, mid, rightIndex)
+        # logPrint("[" + str(count) + "]", leftIndex, mid, rightIndex, verbose = verbose)
         if patchList[mid] > patch:
             rightIndex = mid - 1
         elif patchList[mid] < patch:
@@ -192,12 +206,12 @@ def FindPrevPatch(patch: Patch, patchList: list[Patch], include: bool = False) -
             else:
                 rightIndex = mid - 1
         if count >= 15:
-            print("程序即将进入死循环！请检查算法！\nThe program is stepping into a dead loop! Please check the algorithm!")
+            logPrint("程序即将进入死循环！请检查算法！\nThe program is stepping into a dead loop! Please check the algorithm!", verbose = verbose)
             return "NaN"
     if patchList[rightIndex] < patch:
         return str(patchList[rightIndex])
     else:
-        print("前驱版本不存在。\nThe predecessor version doesn't exit.")
+        logPrint("前驱版本不存在。\nThe predecessor version doesn't exit.", verbose = verbose)
         return "0.0"
 
 def get_ddragon_versionList(session: Optional[requests.Session] = None, log: Optional[LogManager] = None) -> tuple[list[str], bool]:
