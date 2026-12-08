@@ -124,41 +124,81 @@ class Patch:
         pVersion: re.Pattern[str] = re.compile(r"\d+(\.\d+)+")
         return bool(pVersion.fullmatch(s))
 
-def FindPostPatch(patch: Patch, patchList: list[Patch]) -> str: #二分查找某个版本号在DataDragon数据库的后一个版本（Binary search for the precedent patch of a given patch in the patch list archived in DataDragon database）
+def FindPostPatch(patch: Patch, patchList: list[Patch], include: bool = False) -> str: #二分查找某个版本号在CommunityDragon数据库的后一个版本（Binary search for the successive patch of a given patch in the patch list archived in CommunityDragon database）
     '''
     从一个版本对象列表中找到某个版本的后继版本。<br>Find a patch's successive patch among a list.
     
     :param patch: 要寻找的版本对象。可不存在于版本列表中。<br>A `Patch` object to query. It doesn't have to be in `patchList`.
     :type patch: Patch
-    :param patchList: 参考版本对象列表。<br>A reference list of `Patch` object.
+    :param patchList: 参考版本对象列表。必须是以升序排列的。<br>A reference list of `Patch` object. Must be in ascending order.
     :type patchList: list[Patch]
+    :param include: 在遇到相同的版本时，是否返回。默认为假。<br>When a same patch is encountered, whether to return it. False by default.
+    :type include: bool
     :return: 待寻找的版本对象的后继版本字符串。<br>A string of the successive patch of the queried `Patch` object.
     :rtype: str
     '''
     leftIndex: int = 0
     rightIndex: int = len(patchList) - 1
-    mid: int = (leftIndex + rightIndex) // 2
     count: int = 0 #函数调试阶段的保护机制（A protecion mechanism during rebugging this function）
-    #print("[" + str(count) + "]", leftIndex, mid, rightIndex)
     while leftIndex < rightIndex:
+        mid: int = (leftIndex + rightIndex) // 2
+        # print("[" + str(count) + "]", leftIndex, mid, rightIndex)
         count += 1
-        if patch < patchList[mid]:
-            leftIndex = mid + 1
-            mid = (leftIndex + rightIndex) // 2
+        if patchList[mid] > patch:
+            rightIndex = mid - 1
         elif patchList[mid] < patch:
-            rightIndex = mid
-            mid = (leftIndex + rightIndex) // 2
+            leftIndex = mid + 1
         else:
-            return str(patchList[mid - 1])
-        #print("[" + str(count) + "]", leftIndex, mid, rightIndex)
+            if include:
+                return str(patchList[mid])
+            else:
+                leftIndex = mid + 1
         if count >= 15:
             print("程序即将进入死循环！请检查算法！\nThe program is stepping into a dead loop! Please check the algorithm!")
             return "NaN"
-    if mid >= 1:
-        return str(patchList[mid - 1])
+    if patchList[leftIndex] > patch:
+        return str(patchList[leftIndex])
     else:
-        print("该版本为美测服最新版本，暂未收录在DataDragon数据库中。\nThis version is the latest version on PBE and isn't archived in DataDragon database for now.")
+        print("后继版本不存在。将返回测试版本。\nThe successive version doesn't exist. Public Beta version will be returned.")
         return "pbe"
+
+def FindPrevPatch(patch: Patch, patchList: list[Patch], include: bool = False) -> str: #二分查找某个版本号在CommunityDragon数据库的前一个版本（Binary search for the precedent patch of a given patch in the patch list archived in CommunityDragon database）
+    '''
+    从一个版本对象列表中找到某个版本的前驱版本。<br>Find a patch's predecessive patch among a list.
+    
+    :param patch: 要寻找的版本对象。可不存在于版本列表中。<br>A `Patch` object to query. It doesn't have to be in `patchList`.
+    :type patch: Patch
+    :param patchList: 参考版本对象列表。必须是以升序排列的。<br>A reference list of `Patch` object. Must be in ascending order.
+    :type patchList: list[Patch]
+    :param include: 在遇到相同的版本时，是否返回。默认为假。<br>When a same patch is encountered, whether to return it. False by default.
+    :type include: bool
+    :return: 待寻找的版本对象的前驱版本字符串。<br>A string of the predecessive patch of the queried `Patch` object.
+    :rtype: str
+    '''
+    leftIndex: int = 0
+    rightIndex: int = len(patchList) - 1
+    count: int = 0 #函数调试阶段的保护机制（A protecion mechanism during rebugging this function）
+    while leftIndex < rightIndex:
+        count += 1
+        mid = (leftIndex + rightIndex) // 2
+        # print("[" + str(count) + "]", leftIndex, mid, rightIndex)
+        if patchList[mid] > patch:
+            rightIndex = mid - 1
+        elif patchList[mid] < patch:
+            leftIndex = mid + 1
+        else:
+            if include:
+                return str(patchList[mid])
+            else:
+                rightIndex = mid - 1
+        if count >= 15:
+            print("程序即将进入死循环！请检查算法！\nThe program is stepping into a dead loop! Please check the algorithm!")
+            return "NaN"
+    if patchList[rightIndex] < patch:
+        return str(patchList[rightIndex])
+    else:
+        print("前驱版本不存在。\nThe predecessor version doesn't exit.")
+        return "0.0"
 
 def get_ddragon_versionList(session: Optional[requests.Session] = None, log: Optional[LogManager] = None) -> tuple[list[str], bool]:
     '''

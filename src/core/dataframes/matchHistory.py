@@ -977,7 +977,7 @@ async def reconstruct_LoLHistory(connection: Connection, LoLMatchIDs: list[int],
                                 queue: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 queuePatch_deserted: str = queuePatch_adopted
-                                queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList)
+                                queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList, include = True)
                                 queue_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to game modes of Patch %s ... Times tried: %d." %(queuePatch_deserted, queue_recapture, queuePatch_adopted, queuePatch_deserted, queuePatch_adopted, queue_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1007,7 +1007,7 @@ async def reconstruct_LoLHistory(connection: Connection, LoLMatchIDs: list[int],
                                 summonerIcon: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 summonerIconPatch_deserted: str = summonerIconPatch_adopted
-                                summonerIconPatch_adopted = FindPostPatch(Patch(summonerIconPatch_adopted), versionList)
+                                summonerIconPatch_adopted = FindPostPatch(Patch(summonerIconPatch_adopted), versionList, include = True)
                                 summonerIcon_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to summoner icons of Patch %s ... Times tried: %d." %(summonerIconPatch_deserted, summonerIcon_recapture, summonerIconPatch_adopted, summonerIconPatch_deserted, summonerIconPatch_adopted, summonerIcon_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1037,7 +1037,7 @@ async def reconstruct_LoLHistory(connection: Connection, LoLMatchIDs: list[int],
                                 LoLChampion: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 LoLChampionPatch_deserted: str = LoLChampionPatch_adopted
-                                LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList)
+                                LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList, include = True)
                                 LoLChampion_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL champions of Patch %s ... Times tried: %d." %(LoLChampionPatch_deserted, LoLChampion_recapture, LoLChampionPatch_adopted, LoLChampionPatch_deserted, LoLChampionPatch_adopted, LoLChampion_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1067,7 +1067,7 @@ async def reconstruct_LoLHistory(connection: Connection, LoLMatchIDs: list[int],
                                 spell: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 spellPatch_deserted: str = spellPatch_adopted
-                                spellPatch_adopted = FindPostPatch(Patch(spellPatch_adopted), versionList)
+                                spellPatch_adopted = FindPostPatch(Patch(spellPatch_adopted), versionList, include = True)
                                 spell_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to spells of Patch %s ... Times tried: %d." %(spellPatch_deserted, spell_recapture, spellPatch_adopted, spellPatch_deserted, spellPatch_adopted, spell_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1097,7 +1097,7 @@ async def reconstruct_LoLHistory(connection: Connection, LoLMatchIDs: list[int],
                                 LoLItem: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 LoLItemPatch_deserted: str = LoLItemPatch_adopted
-                                LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList)
+                                LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList, include = True)
                                 LoLItem_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL items of Patch %s ... Times tried: %d." %(LoLItemPatch_deserted, LoLItem_recapture, LoLItemPatch_adopted, LoLItemPatch_deserted, LoLItemPatch_adopted, LoLItem_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1127,7 +1127,7 @@ async def reconstruct_LoLHistory(connection: Connection, LoLMatchIDs: list[int],
                                 perk: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 perkPatch_deserted: str = perkPatch_adopted
-                                perkPatch_adopted = FindPostPatch(Patch(perkPatch_adopted), versionList)
+                                perkPatch_adopted = FindPostPatch(Patch(perkPatch_adopted), versionList, include = True)
                                 perk_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to perks of Patch %s ... Times tried: %d." %(perkPatch_deserted, perk_recapture, perkPatch_adopted, perkPatch_deserted, perkPatch_adopted, perk_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1157,7 +1157,7 @@ async def reconstruct_LoLHistory(connection: Connection, LoLMatchIDs: list[int],
                                 perkstyle: dict[str, Any] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 perkstylePatch_deserted: str = perkstylePatch_adopted
-                                perkstylePatch_adopted = FindPostPatch(Patch(perkstylePatch_adopted), versionList)
+                                perkstylePatch_adopted = FindPostPatch(Patch(perkstylePatch_adopted), versionList, include = True)
                                 perkstyle_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to perks of Patch %s ... Times tried: %d." %(perkstylePatch_deserted, perkstyle_recapture, perkstylePatch_adopted, perkstylePatch_deserted, perkstylePatch_adopted, perkstyle_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1187,7 +1187,7 @@ async def reconstruct_LoLHistory(connection: Connection, LoLMatchIDs: list[int],
                                 CherryAugment: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 CherryAugmentPatch_deserted: str = CherryAugmentPatch_adopted
-                                CherryAugmentPatch_adopted = FindPostPatch(Patch(CherryAugmentPatch_adopted), versionList)
+                                CherryAugmentPatch_adopted = FindPostPatch(Patch(CherryAugmentPatch_adopted), versionList, include = True)
                                 CherryAugment_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to Cherry augments of Patch %s ... Times tried: %d." %(CherryAugmentPatch_deserted, CherryAugment_recapture, CherryAugmentPatch_adopted, CherryAugmentPatch_deserted, CherryAugmentPatch_adopted, CherryAugment_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1396,7 +1396,7 @@ async def reconstruct_LoLHistory_sgp(connection: Connection, sgpSession: SGPSess
                                 queue: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 queuePatch_deserted: str = queuePatch_adopted
-                                queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList)
+                                queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList, include = True)
                                 queue_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to game modes of Patch %s ... Times tried: %d." %(queuePatch_deserted, queue_recapture, queuePatch_adopted, queuePatch_deserted, queuePatch_adopted, queue_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1431,7 +1431,7 @@ async def reconstruct_LoLHistory_sgp(connection: Connection, sgpSession: SGPSess
                                 summonerIcon: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 summonerIconPatch_deserted: str = summonerIconPatch_adopted
-                                summonerIconPatch_adopted = FindPostPatch(Patch(summonerIconPatch_adopted), versionList)
+                                summonerIconPatch_adopted = FindPostPatch(Patch(summonerIconPatch_adopted), versionList, include = True)
                                 summonerIcon_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to summoner icons of Patch %s ... Times tried: %d." %(summonerIconPatch_deserted, summonerIcon_recapture, summonerIconPatch_adopted, summonerIconPatch_deserted, summonerIconPatch_adopted, summonerIcon_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1466,7 +1466,7 @@ async def reconstruct_LoLHistory_sgp(connection: Connection, sgpSession: SGPSess
                                 LoLChampion: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 LoLChampionPatch_deserted: str = LoLChampionPatch_adopted
-                                LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList)
+                                LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList, include = True)
                                 LoLChampion_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL champions of Patch %s ... Times tried: %d." %(LoLChampionPatch_deserted, LoLChampion_recapture, LoLChampionPatch_adopted, LoLChampionPatch_deserted, LoLChampionPatch_adopted, LoLChampion_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1502,7 +1502,7 @@ async def reconstruct_LoLHistory_sgp(connection: Connection, sgpSession: SGPSess
                                 spell: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 spellPatch_deserted: str = spellPatch_adopted
-                                spellPatch_adopted = FindPostPatch(Patch(spellPatch_adopted), versionList)
+                                spellPatch_adopted = FindPostPatch(Patch(spellPatch_adopted), versionList, include = True)
                                 spell_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to spells of Patch %s ... Times tried: %d." %(spellPatch_deserted, spell_recapture, spellPatch_adopted, spellPatch_deserted, spellPatch_adopted, spell_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1538,7 +1538,7 @@ async def reconstruct_LoLHistory_sgp(connection: Connection, sgpSession: SGPSess
                                 LoLItem: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 LoLItemPatch_deserted: str = LoLItemPatch_adopted
-                                LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList)
+                                LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList, include = True)
                                 LoLItem_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL items of Patch %s ... Times tried: %d." %(LoLItemPatch_deserted, LoLItem_recapture, LoLItemPatch_adopted, LoLItemPatch_deserted, LoLItemPatch_adopted, LoLItem_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1580,7 +1580,7 @@ async def reconstruct_LoLHistory_sgp(connection: Connection, sgpSession: SGPSess
                                 perk: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 perkPatch_deserted: str = perkPatch_adopted
-                                perkPatch_adopted = FindPostPatch(Patch(perkPatch_adopted), versionList)
+                                perkPatch_adopted = FindPostPatch(Patch(perkPatch_adopted), versionList, include = True)
                                 perk_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to perks of Patch %s ... Times tried: %d." %(perkPatch_deserted, perk_recapture, perkPatch_adopted, perkPatch_deserted, perkPatch_adopted, perk_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1617,7 +1617,7 @@ async def reconstruct_LoLHistory_sgp(connection: Connection, sgpSession: SGPSess
                                 perkstyle: dict[str, Any] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 perkstylePatch_deserted: str = perkstylePatch_adopted
-                                perkstylePatch_adopted = FindPostPatch(Patch(perkstylePatch_adopted), versionList)
+                                perkstylePatch_adopted = FindPostPatch(Patch(perkstylePatch_adopted), versionList, include = True)
                                 perkstyle_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to perks of Patch %s ... Times tried: %d." %(perkstylePatch_deserted, perkstyle_recapture, perkstylePatch_adopted, perkstylePatch_deserted, perkstylePatch_adopted, perkstyle_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1654,7 +1654,7 @@ async def reconstruct_LoLHistory_sgp(connection: Connection, sgpSession: SGPSess
                                 CherryAugment: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 CherryAugmentPatch_deserted: str = CherryAugmentPatch_adopted
-                                CherryAugmentPatch_adopted = FindPostPatch(Patch(CherryAugmentPatch_adopted), versionList)
+                                CherryAugmentPatch_adopted = FindPostPatch(Patch(CherryAugmentPatch_adopted), versionList, include = True)
                                 CherryAugment_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to Cherry augments of Patch %s ... Times tried: %d." %(CherryAugmentPatch_deserted, CherryAugment_recapture, CherryAugmentPatch_adopted, CherryAugmentPatch_deserted, CherryAugmentPatch_adopted, CherryAugment_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1845,7 +1845,7 @@ async def reconstruct_TFTHistory(connection: Connection, sgpSession: SGPSession,
                                 queue: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 queuePatch_deserted: str = queuePatch_adopted
-                                queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList)
+                                queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList, include = True)
                                 queue_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to game modes of Patch %s ... Times tried: %d." %(queuePatch_deserted, queue_recapture, queuePatch_adopted, queuePatch_deserted, queuePatch_adopted, queue_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1875,7 +1875,7 @@ async def reconstruct_TFTHistory(connection: Connection, sgpSession: SGPSession,
                                 TFTBasic: dict[str, Any] = source.json()
                             except requests.exceptions.JSONDecodeError: #存在版本合并更新的情况（Situation like merged update exists）
                                 TFTAugmentPatch_deserted: str = TFTAugmentPatch_adopted
-                                TFTAugmentPatch_adopted = FindPostPatch(Patch(TFTAugmentPatch_adopted), versionList)
+                                TFTAugmentPatch_adopted = FindPostPatch(Patch(TFTAugmentPatch_adopted), versionList, include = True)
                                 TFTAugment_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT augments of Patch %s ... Times tried: %d." %(TFTAugmentPatch_deserted, TFTAugment_recapture, TFTAugmentPatch_adopted, TFTAugmentPatch_deserted, TFTAugmentPatch_adopted, TFTAugment_recapture), verbose = verbose)
                             except requests.exceptions.RequestException: #如果重新获取数据的过程中出现网络异常，那么暂时先将原始数据导入工作表中（If a network error occurs when recapturing the data, then temporarily export the initial data into the worksheet）
@@ -1905,7 +1905,7 @@ async def reconstruct_TFTHistory(connection: Connection, sgpSession: SGPSession,
                                 TFTCompanion: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 TFTCompanionPatch_deserted: str = TFTCompanionPatch_adopted
-                                TFTCompanionPatch_adopted = FindPostPatch(Patch(TFTCompanionPatch_adopted), versionList)
+                                TFTCompanionPatch_adopted = FindPostPatch(Patch(TFTCompanionPatch_adopted), versionList, include = True)
                                 TFTCompanion_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT traits of Patch %s ... Times tried: %d." %(TFTCompanionPatch_deserted, TFTCompanion_recapture, TFTCompanionPatch_adopted, TFTCompanionPatch_deserted, TFTCompanionPatch_adopted, TFTCompanion_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1935,7 +1935,7 @@ async def reconstruct_TFTHistory(connection: Connection, sgpSession: SGPSession,
                                 TFTTrait: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 TFTTraitPatch_deserted: str = TFTTraitPatch_adopted
-                                TFTTraitPatch_adopted = FindPostPatch(Patch(TFTTraitPatch_adopted), versionList)
+                                TFTTraitPatch_adopted = FindPostPatch(Patch(TFTTraitPatch_adopted), versionList, include = True)
                                 TFTTrait_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT traits of Patch %s ... Times tried: %d." %(TFTTraitPatch_deserted, TFTTrait_recapture, TFTTraitPatch_adopted, TFTTraitPatch_deserted, TFTTraitPatch_adopted, TFTTrait_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -1974,7 +1974,7 @@ async def reconstruct_TFTHistory(connection: Connection, sgpSession: SGPSession,
                                 TFTChampion: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 TFTChampionPatch_deserted: str = TFTChampionPatch_adopted
-                                TFTChampionPatch_adopted = FindPostPatch(Patch(TFTChampionPatch_adopted), versionList)
+                                TFTChampionPatch_adopted = FindPostPatch(Patch(TFTChampionPatch_adopted), versionList, include = True)
                                 TFTChampion_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT champions of Patch %s ... Times tried: %d." %(TFTChampionPatch_deserted, TFTChampion_recapture, TFTChampionPatch_adopted, TFTChampionPatch_deserted, TFTChampionPatch_adopted, TFTChampion_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -2020,7 +2020,7 @@ async def reconstruct_TFTHistory(connection: Connection, sgpSession: SGPSession,
                                     TFTItem: list[dict[str, Any]] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     TFTItemPatch_deserted: str = TFTItemPatch_adopted
-                                    TFTItemPatch_adopted = FindPostPatch(Patch(TFTItemPatch_adopted), versionList)
+                                    TFTItemPatch_adopted = FindPostPatch(Patch(TFTItemPatch_adopted), versionList, include = True)
                                     TFTItem_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT items of Patch %s ... Times tried: %d." %(TFTItemPatch_deserted, TFTItem_recapture, TFTItemPatch_adopted, TFTItemPatch_deserted, TFTItemPatch_adopted, TFTItem_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -2046,7 +2046,7 @@ async def reconstruct_TFTHistory(connection: Connection, sgpSession: SGPSession,
                                     TFTBasic = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     TFTAugmentPatch_deserted = TFTAugmentPatch_adopted
-                                    TFTAugmentPatch_adopted = FindPostPatch(Patch(TFTAugmentPatch_adopted), versionList)
+                                    TFTAugmentPatch_adopted = FindPostPatch(Patch(TFTAugmentPatch_adopted), versionList, include = True)
                                     TFTAugment_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT augments of Patch %s ... Times tried: %d." %(TFTAugmentPatch_deserted, TFTAugment_recapture, TFTAugmentPatch_adopted, TFTAugmentPatch_deserted, TFTAugmentPatch_adopted, TFTAugment_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException: #如果重新获取数据的过程中出现网络异常，那么暂时先将原始数据导入工作表中（If a network error occurs when recapturing the data, then temporarily export the initial data into the worksheet）
@@ -2827,7 +2827,7 @@ def sort_LoLHistory(LoLHistory: dict[str, Any], queues: dict[int, dict[str, Any]
                             queue: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             queuePatch_deserted: str = queuePatch_adopted
-                            queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList)
+                            queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList, include = True)
                             queue_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to game modes of Patch %s ... Times tried: %d." %(queuePatch_deserted, queue_recapture, queuePatch_adopted, queuePatch_deserted, queuePatch_adopted, queue_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -2857,7 +2857,7 @@ def sort_LoLHistory(LoLHistory: dict[str, Any], queues: dict[int, dict[str, Any]
                             summonerIcon: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             summonerIconPatch_deserted: str = summonerIconPatch_adopted
-                            summonerIconPatch_adopted = FindPostPatch(Patch(summonerIconPatch_adopted), versionList)
+                            summonerIconPatch_adopted = FindPostPatch(Patch(summonerIconPatch_adopted), versionList, include = True)
                             summonerIcon_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL champions of Patch %s ... Times tried: %d." %(summonerIconPatch_deserted, summonerIcon_recapture, summonerIconPatch_adopted, summonerIconPatch_deserted, summonerIconPatch_adopted, summonerIcon_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -2887,7 +2887,7 @@ def sort_LoLHistory(LoLHistory: dict[str, Any], queues: dict[int, dict[str, Any]
                             LoLChampion: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             LoLChampionPatch_deserted: str = LoLChampionPatch_adopted
-                            LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList)
+                            LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList, include = True)
                             LoLChampion_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL champions of Patch %s ... Times tried: %d." %(LoLChampionPatch_deserted, LoLChampion_recapture, LoLChampionPatch_adopted, LoLChampionPatch_deserted, LoLChampionPatch_adopted, LoLChampion_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -2917,7 +2917,7 @@ def sort_LoLHistory(LoLHistory: dict[str, Any], queues: dict[int, dict[str, Any]
                             spell: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             spellPatch_deserted: str = spellPatch_adopted
-                            spellPatch_adopted = FindPostPatch(Patch(spellPatch_adopted), versionList)
+                            spellPatch_adopted = FindPostPatch(Patch(spellPatch_adopted), versionList, include = True)
                             spell_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to spells of Patch %s ... Times tried: %d." %(spellPatch_deserted, spell_recapture, spellPatch_adopted, spellPatch_deserted, spellPatch_adopted, spell_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -2947,7 +2947,7 @@ def sort_LoLHistory(LoLHistory: dict[str, Any], queues: dict[int, dict[str, Any]
                             LoLItem: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             LoLItemPatch_deserted: str = LoLItemPatch_adopted
-                            LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList)
+                            LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList, include = True)
                             LoLItem_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL items of Patch %s ... Times tried: %d." %(LoLItemPatch_deserted, LoLItem_recapture, LoLItemPatch_adopted, LoLItemPatch_deserted, LoLItemPatch_adopted, LoLItem_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -2977,7 +2977,7 @@ def sort_LoLHistory(LoLHistory: dict[str, Any], queues: dict[int, dict[str, Any]
                             perk: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             perkPatch_deserted: str = perkPatch_adopted
-                            perkPatch_adopted = FindPostPatch(Patch(perkPatch_adopted), versionList)
+                            perkPatch_adopted = FindPostPatch(Patch(perkPatch_adopted), versionList, include = True)
                             perk_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to perks of Patch %s ... Times tried: %d." %(perkPatch_deserted, perk_recapture, perkPatch_adopted, perkPatch_deserted, perkPatch_adopted, perk_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -3007,7 +3007,7 @@ def sort_LoLHistory(LoLHistory: dict[str, Any], queues: dict[int, dict[str, Any]
                             perkstyle: dict[str, Any] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             perkstylePatch_deserted: str = perkstylePatch_adopted
-                            perkstylePatch_adopted = FindPostPatch(Patch(perkstylePatch_adopted), versionList)
+                            perkstylePatch_adopted = FindPostPatch(Patch(perkstylePatch_adopted), versionList, include = True)
                             perkstyle_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to perks of Patch %s ... Times tried: %d." %(perkstylePatch_deserted, perkstyle_recapture, perkstylePatch_adopted, perkstylePatch_deserted, perkstylePatch_adopted, perkstyle_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -3037,7 +3037,7 @@ def sort_LoLHistory(LoLHistory: dict[str, Any], queues: dict[int, dict[str, Any]
                             CherryAugment: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             CherryAugmentPatch_deserted: str = CherryAugmentPatch_adopted
-                            CherryAugmentPatch_adopted = FindPostPatch(Patch(CherryAugmentPatch_adopted), versionList)
+                            CherryAugmentPatch_adopted = FindPostPatch(Patch(CherryAugmentPatch_adopted), versionList, include = True)
                             CherryAugment_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to Cherry augments of Patch %s ... Times tried: %d." %(CherryAugmentPatch_deserted, CherryAugment_recapture, CherryAugmentPatch_adopted, CherryAugmentPatch_deserted, CherryAugmentPatch_adopted, CherryAugment_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -3224,7 +3224,7 @@ def sort_LoLHistory_sgp(LoLHistory: dict[str, Any], current_puuid: str | list[st
                                 queue: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 queuePatch_deserted: str = queuePatch_adopted
-                                queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList)
+                                queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList, include = True)
                                 queue_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to game modes of Patch %s ... Times tried: %d." %(queuePatch_deserted, queue_recapture, queuePatch_adopted, queuePatch_deserted, queuePatch_adopted, queue_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -3254,7 +3254,7 @@ def sort_LoLHistory_sgp(LoLHistory: dict[str, Any], current_puuid: str | list[st
                                 summonerIcon: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 summonerIconPatch_deserted: str = summonerIconPatch_adopted
-                                summonerIconPatch_adopted = FindPostPatch(Patch(summonerIconPatch_adopted), versionList)
+                                summonerIconPatch_adopted = FindPostPatch(Patch(summonerIconPatch_adopted), versionList, include = True)
                                 summonerIcon_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL champions of Patch %s ... Times tried: %d." %(summonerIconPatch_deserted, summonerIcon_recapture, summonerIconPatch_adopted, summonerIconPatch_deserted, summonerIconPatch_adopted, summonerIcon_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -3284,7 +3284,7 @@ def sort_LoLHistory_sgp(LoLHistory: dict[str, Any], current_puuid: str | list[st
                                 LoLChampion: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 LoLChampionPatch_deserted: str = LoLChampionPatch_adopted
-                                LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList)
+                                LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList, include = True)
                                 LoLChampion_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL champions of Patch %s ... Times tried: %d." %(LoLChampionPatch_deserted, LoLChampion_recapture, LoLChampionPatch_adopted, LoLChampionPatch_deserted, LoLChampionPatch_adopted, LoLChampion_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -3314,7 +3314,7 @@ def sort_LoLHistory_sgp(LoLHistory: dict[str, Any], current_puuid: str | list[st
                                 spell: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 spellPatch_deserted: str = spellPatch_adopted
-                                spellPatch_adopted = FindPostPatch(Patch(spellPatch_adopted), versionList)
+                                spellPatch_adopted = FindPostPatch(Patch(spellPatch_adopted), versionList, include = True)
                                 spell_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to spells of Patch %s ... Times tried: %d." %(spellPatch_deserted, spell_recapture, spellPatch_adopted, spellPatch_deserted, spellPatch_adopted, spell_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -3344,7 +3344,7 @@ def sort_LoLHistory_sgp(LoLHistory: dict[str, Any], current_puuid: str | list[st
                                 LoLItem: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 LoLItemPatch_deserted: str = LoLItemPatch_adopted
-                                LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList)
+                                LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList, include = True)
                                 LoLItem_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL items of Patch %s ... Times tried: %d." %(LoLItemPatch_deserted, LoLItem_recapture, LoLItemPatch_adopted, LoLItemPatch_deserted, LoLItemPatch_adopted, LoLItem_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -3382,7 +3382,7 @@ def sort_LoLHistory_sgp(LoLHistory: dict[str, Any], current_puuid: str | list[st
                                 perk: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 perkPatch_deserted: str = perkPatch_adopted
-                                perkPatch_adopted = FindPostPatch(Patch(perkPatch_adopted), versionList)
+                                perkPatch_adopted = FindPostPatch(Patch(perkPatch_adopted), versionList, include = True)
                                 perk_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to perks of Patch %s ... Times tried: %d." %(perkPatch_deserted, perk_recapture, perkPatch_adopted, perkPatch_deserted, perkPatch_adopted, perk_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -3415,7 +3415,7 @@ def sort_LoLHistory_sgp(LoLHistory: dict[str, Any], current_puuid: str | list[st
                                 perkstyle: dict[str, Any] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 perkstylePatch_deserted: str = perkstylePatch_adopted
-                                perkstylePatch_adopted = FindPostPatch(Patch(perkstylePatch_adopted), versionList)
+                                perkstylePatch_adopted = FindPostPatch(Patch(perkstylePatch_adopted), versionList, include = True)
                                 perkstyle_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to perks of Patch %s ... Times tried: %d." %(perkstylePatch_deserted, perkstyle_recapture, perkstylePatch_adopted, perkstylePatch_deserted, perkstylePatch_adopted, perkstyle_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -3445,7 +3445,7 @@ def sort_LoLHistory_sgp(LoLHistory: dict[str, Any], current_puuid: str | list[st
                                 CherryAugment: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 CherryAugmentPatch_deserted: str = CherryAugmentPatch_adopted
-                                CherryAugmentPatch_adopted = FindPostPatch(Patch(CherryAugmentPatch_adopted), versionList)
+                                CherryAugmentPatch_adopted = FindPostPatch(Patch(CherryAugmentPatch_adopted), versionList, include = True)
                                 CherryAugment_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to Cherry augments of Patch %s ... Times tried: %d." %(CherryAugmentPatch_deserted, CherryAugment_recapture, CherryAugmentPatch_adopted, CherryAugmentPatch_deserted, CherryAugmentPatch_adopted, CherryAugment_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -4669,7 +4669,7 @@ def sort_LoLGame_summary(LoLGame_summary: dict[str, Any], queues: dict[int, dict
                         queue: list[dict[str, Any]] = source.json()
                     except requests.exceptions.JSONDecodeError:
                         queuePatch_deserted: str = queuePatch_adopted
-                        queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList)
+                        queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList, include = True)
                         queue_recapture = 1
                         logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to game modes of Patch %s ... Times tried: %d." %(queuePatch_deserted, queue_recapture, queuePatch_adopted, queuePatch_deserted, queuePatch_adopted, queue_recapture), verbose = verbose)
                     except requests.exceptions.RequestException:
@@ -4699,7 +4699,7 @@ def sort_LoLGame_summary(LoLGame_summary: dict[str, Any], queues: dict[int, dict
                         summonerIcon: list[dict[str, Any]] = source.json()
                     except requests.exceptions.JSONDecodeError:
                         summonerIconPatch_deserted: str = summonerIconPatch_adopted
-                        summonerIconPatch_adopted = FindPostPatch(Patch(summonerIconPatch_adopted), versionList)
+                        summonerIconPatch_adopted = FindPostPatch(Patch(summonerIconPatch_adopted), versionList, include = True)
                         summonerIcon_recapture = 1
                         logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to summoner icons of Patch %s ... Times tried: %d." %(summonerIconPatch_deserted, summonerIcon_recapture, summonerIconPatch_adopted, summonerIconPatch_deserted, summonerIconPatch_adopted, summonerIcon_recapture), verbose = verbose)
                     except requests.exceptions.RequestException:
@@ -4729,7 +4729,7 @@ def sort_LoLGame_summary(LoLGame_summary: dict[str, Any], queues: dict[int, dict
                         LoLChampion: list[dict[str, Any]] = source.json()
                     except requests.exceptions.JSONDecodeError:
                         LoLChampionPatch_deserted: str = LoLChampionPatch_adopted
-                        LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList)
+                        LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList, include = True)
                         LoLChampion_recapture = 1
                         logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL champions of Patch %s ... Times tried: %d." %(LoLChampionPatch_deserted, LoLChampion_recapture, LoLChampionPatch_adopted, LoLChampionPatch_deserted, LoLChampionPatch_adopted, LoLChampion_recapture), verbose = verbose)
                     except requests.exceptions.RequestException:
@@ -4759,7 +4759,7 @@ def sort_LoLGame_summary(LoLGame_summary: dict[str, Any], queues: dict[int, dict
                         spell: list[dict[str, Any]] = source.json()
                     except requests.exceptions.JSONDecodeError:
                         spellPatch_deserted: str = spellPatch_adopted
-                        spellPatch_adopted = FindPostPatch(Patch(spellPatch_adopted), versionList)
+                        spellPatch_adopted = FindPostPatch(Patch(spellPatch_adopted), versionList, include = True)
                         spell_recapture = 1
                         logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to spells of Patch %s ... Times tried: %d." %(spellPatch_deserted, spell_recapture, spellPatch_adopted, spellPatch_deserted, spellPatch_adopted, spell_recapture), verbose = verbose)
                     except requests.exceptions.RequestException:
@@ -4790,7 +4790,7 @@ def sort_LoLGame_summary(LoLGame_summary: dict[str, Any], queues: dict[int, dict
                         LoLItem: list[dict[str, Any]] = source.json()
                     except requests.exceptions.JSONDecodeError:
                         LoLItemPatch_deserted: str = LoLItemPatch_adopted
-                        LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList)
+                        LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList, include = True)
                         LoLItem_recapture = 1
                         logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL items of Patch %s ... Times tried: %d." %(LoLItemPatch_deserted, LoLItem_recapture, LoLItemPatch_adopted, LoLItemPatch_deserted, LoLItemPatch_adopted, LoLItem_recapture), verbose = verbose)
                     except requests.exceptions.RequestException:
@@ -4820,7 +4820,7 @@ def sort_LoLGame_summary(LoLGame_summary: dict[str, Any], queues: dict[int, dict
                         perk: list[dict[str, Any]] = source.json()
                     except requests.exceptions.JSONDecodeError:
                         perkPatch_deserted: str = perkPatch_adopted
-                        perkPatch_adopted = FindPostPatch(Patch(perkPatch_adopted), versionList)
+                        perkPatch_adopted = FindPostPatch(Patch(perkPatch_adopted), versionList, include = True)
                         perk_recapture = 1
                         logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to perks of Patch %s ... Times tried: %d." %(perkPatch_deserted, perk_recapture, perkPatch_adopted, perkPatch_deserted, perkPatch_adopted, perk_recapture), verbose = verbose)
                     except requests.exceptions.RequestException:
@@ -4850,7 +4850,7 @@ def sort_LoLGame_summary(LoLGame_summary: dict[str, Any], queues: dict[int, dict
                         perkstyle: dict[str, Any] = source.json()
                     except requests.exceptions.JSONDecodeError:
                         perkstylePatch_deserted: str = perkstylePatch_adopted
-                        perkstylePatch_adopted = FindPostPatch(Patch(perkstylePatch_adopted), versionList)
+                        perkstylePatch_adopted = FindPostPatch(Patch(perkstylePatch_adopted), versionList, include = True)
                         perkstyle_recapture = 1
                         logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to perks of Patch %s ... Times tried: %d." %(perkstylePatch_deserted, perkstyle_recapture, perkstylePatch_adopted, perkstylePatch_deserted, perkstylePatch_adopted, perkstyle_recapture), verbose = verbose)
                     except requests.exceptions.RequestException:
@@ -4880,7 +4880,7 @@ def sort_LoLGame_summary(LoLGame_summary: dict[str, Any], queues: dict[int, dict
                         CherryAugment: list[dict[str, Any]] = source.json()
                     except requests.exceptions.JSONDecodeError:
                         CherryAugmentPatch_deserted: str = CherryAugmentPatch_adopted
-                        CherryAugmentPatch_adopted = FindPostPatch(Patch(CherryAugmentPatch_adopted), versionList)
+                        CherryAugmentPatch_adopted = FindPostPatch(Patch(CherryAugmentPatch_adopted), versionList, include = True)
                         CherryAugment_recapture = 1
                         logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to Cherry augments of Patch %s ... Times tried: %d." %(CherryAugmentPatch_deserted, CherryAugment_recapture, CherryAugmentPatch_adopted, CherryAugmentPatch_deserted, CherryAugmentPatch_adopted, CherryAugment_recapture), verbose = verbose)
                     except requests.exceptions.RequestException:
@@ -5091,7 +5091,7 @@ def sort_LoLGame_summary_sgp(LoLGame_summary: dict[str, Any], queues: dict[int, 
                             queue: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             queuePatch_deserted: str = queuePatch_adopted
-                            queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList)
+                            queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList, include = True)
                             queue_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to game modes of Patch %s ... Times tried: %d." %(queuePatch_deserted, queue_recapture, queuePatch_adopted, queuePatch_deserted, queuePatch_adopted, queue_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -5121,7 +5121,7 @@ def sort_LoLGame_summary_sgp(LoLGame_summary: dict[str, Any], queues: dict[int, 
                             summonerIcon: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             summonerIconPatch_deserted: str = summonerIconPatch_adopted
-                            summonerIconPatch_adopted = FindPostPatch(Patch(summonerIconPatch_adopted), versionList)
+                            summonerIconPatch_adopted = FindPostPatch(Patch(summonerIconPatch_adopted), versionList, include = True)
                             summonerIcon_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to summoner icons of Patch %s ... Times tried: %d." %(summonerIconPatch_deserted, summonerIcon_recapture, summonerIconPatch_adopted, summonerIconPatch_deserted, summonerIconPatch_adopted, summonerIcon_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -5151,7 +5151,7 @@ def sort_LoLGame_summary_sgp(LoLGame_summary: dict[str, Any], queues: dict[int, 
                             LoLChampion: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             LoLChampionPatch_deserted: str = LoLChampionPatch_adopted
-                            LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList)
+                            LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList, include = True)
                             LoLChampion_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL champions of Patch %s ... Times tried: %d." %(LoLChampionPatch_deserted, LoLChampion_recapture, LoLChampionPatch_adopted, LoLChampionPatch_deserted, LoLChampionPatch_adopted, LoLChampion_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -5181,7 +5181,7 @@ def sort_LoLGame_summary_sgp(LoLGame_summary: dict[str, Any], queues: dict[int, 
                             spell: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             spellPatch_deserted: str = spellPatch_adopted
-                            spellPatch_adopted = FindPostPatch(Patch(spellPatch_adopted), versionList)
+                            spellPatch_adopted = FindPostPatch(Patch(spellPatch_adopted), versionList, include = True)
                             spell_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to spells of Patch %s ... Times tried: %d." %(spellPatch_deserted, spell_recapture, spellPatch_adopted, spellPatch_deserted, spellPatch_adopted, spell_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -5212,7 +5212,7 @@ def sort_LoLGame_summary_sgp(LoLGame_summary: dict[str, Any], queues: dict[int, 
                             LoLItem: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             LoLItemPatch_deserted: str = LoLItemPatch_adopted
-                            LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList)
+                            LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList, include = True)
                             LoLItem_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL items of Patch %s ... Times tried: %d." %(LoLItemPatch_deserted, LoLItem_recapture, LoLItemPatch_adopted, LoLItemPatch_deserted, LoLItemPatch_adopted, LoLItem_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -5251,7 +5251,7 @@ def sort_LoLGame_summary_sgp(LoLGame_summary: dict[str, Any], queues: dict[int, 
                             perk: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             perkPatch_deserted: str = perkPatch_adopted
-                            perkPatch_adopted = FindPostPatch(Patch(perkPatch_adopted), versionList)
+                            perkPatch_adopted = FindPostPatch(Patch(perkPatch_adopted), versionList, include = True)
                             perk_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to perks of Patch %s ... Times tried: %d." %(perkPatch_deserted, perk_recapture, perkPatch_adopted, perkPatch_deserted, perkPatch_adopted, perk_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -5285,7 +5285,7 @@ def sort_LoLGame_summary_sgp(LoLGame_summary: dict[str, Any], queues: dict[int, 
                             perkstyle: dict[str, Any] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             perkstylePatch_deserted: str = perkstylePatch_adopted
-                            perkstylePatch_adopted = FindPostPatch(Patch(perkstylePatch_adopted), versionList)
+                            perkstylePatch_adopted = FindPostPatch(Patch(perkstylePatch_adopted), versionList, include = True)
                             perkstyle_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to perks of Patch %s ... Times tried: %d." %(perkstylePatch_deserted, perkstyle_recapture, perkstylePatch_adopted, perkstylePatch_deserted, perkstylePatch_adopted, perkstyle_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -5321,7 +5321,7 @@ def sort_LoLGame_summary_sgp(LoLGame_summary: dict[str, Any], queues: dict[int, 
                             CherryAugment: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             CherryAugmentPatch_deserted: str = CherryAugmentPatch_adopted
-                            CherryAugmentPatch_adopted = FindPostPatch(Patch(CherryAugmentPatch_adopted), versionList)
+                            CherryAugmentPatch_adopted = FindPostPatch(Patch(CherryAugmentPatch_adopted), versionList, include = True)
                             CherryAugment_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to Cherry augments of Patch %s ... Times tried: %d." %(CherryAugmentPatch_deserted, CherryAugment_recapture, CherryAugmentPatch_adopted, CherryAugmentPatch_deserted, CherryAugmentPatch_adopted, CherryAugment_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -5543,7 +5543,7 @@ async def sort_LoLGame_stats(connection: Connection, LoLMatchIDs: list[int], que
                                     queue: list[dict[str, Any]] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     queuePatch_deserted: str = queuePatch_adopted
-                                    queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList)
+                                    queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList, include = True)
                                     queue_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to game modes of Patch %s ... Times tried: %d." %(queuePatch_deserted, queue_recapture, queuePatch_adopted, queuePatch_deserted, queuePatch_adopted, queue_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -5573,7 +5573,7 @@ async def sort_LoLGame_stats(connection: Connection, LoLMatchIDs: list[int], que
                                     summonerIcon: list[dict[str, Any]] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     summonerIconPatch_deserted: str = summonerIconPatch_adopted
-                                    summonerIconPatch_adopted = FindPostPatch(Patch(summonerIconPatch_adopted), versionList)
+                                    summonerIconPatch_adopted = FindPostPatch(Patch(summonerIconPatch_adopted), versionList, include = True)
                                     summonerIcon_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL champions of Patch %s ... Times tried: %d." %(summonerIconPatch_deserted, summonerIcon_recapture, summonerIconPatch_adopted, summonerIconPatch_deserted, summonerIconPatch_adopted, summonerIcon_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -5603,7 +5603,7 @@ async def sort_LoLGame_stats(connection: Connection, LoLMatchIDs: list[int], que
                                     LoLChampion: list[dict[str, Any]] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     LoLChampionPatch_deserted: str = LoLChampionPatch_adopted
-                                    LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList)
+                                    LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList, include = True)
                                     LoLChampion_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL champions of Patch %s ... Times tried: %d." %(LoLChampionPatch_deserted, LoLChampion_recapture, LoLChampionPatch_adopted, LoLChampionPatch_deserted, LoLChampionPatch_adopted, LoLChampion_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -5633,7 +5633,7 @@ async def sort_LoLGame_stats(connection: Connection, LoLMatchIDs: list[int], que
                                     spell: list[dict[str, Any]] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     spellPatch_deserted: str = spellPatch_adopted
-                                    spellPatch_adopted = FindPostPatch(Patch(spellPatch_adopted), versionList)
+                                    spellPatch_adopted = FindPostPatch(Patch(spellPatch_adopted), versionList, include = True)
                                     spell_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to spells of Patch %s ... Times tried: %d." %(spellPatch_deserted, spell_recapture, spellPatch_adopted, spellPatch_deserted, spellPatch_adopted, spell_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -5663,7 +5663,7 @@ async def sort_LoLGame_stats(connection: Connection, LoLMatchIDs: list[int], que
                                     LoLItem: list[dict[str, Any]] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     LoLItemPatch_deserted: str = LoLItemPatch_adopted
-                                    LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList)
+                                    LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList, include = True)
                                     LoLItem_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL items of Patch %s ... Times tried: %d." %(LoLItemPatch_deserted, LoLItem_recapture, LoLItemPatch_adopted, LoLItemPatch_deserted, LoLItemPatch_adopted, LoLItem_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -5693,7 +5693,7 @@ async def sort_LoLGame_stats(connection: Connection, LoLMatchIDs: list[int], que
                                     perk: list[dict[str, Any]] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     perkPatch_deserted = perkPatch_adopted
-                                    perkPatch_adopted = FindPostPatch(Patch(perkPatch_adopted), versionList)
+                                    perkPatch_adopted = FindPostPatch(Patch(perkPatch_adopted), versionList, include = True)
                                     perk_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to perks of Patch %s ... Times tried: %d." %(perkPatch_deserted, perk_recapture, perkPatch_adopted, perkPatch_deserted, perkPatch_adopted, perk_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -5723,7 +5723,7 @@ async def sort_LoLGame_stats(connection: Connection, LoLMatchIDs: list[int], que
                                     perkstyle: dict[str, Any] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     perkstylePatch_deserted = perkstylePatch_adopted
-                                    perkstylePatch_adopted = FindPostPatch(Patch(perkstylePatch_adopted), versionList)
+                                    perkstylePatch_adopted = FindPostPatch(Patch(perkstylePatch_adopted), versionList, include = True)
                                     perkstyle_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to perks of Patch %s ... Times tried: %d." %(perkstylePatch_deserted, perkstyle_recapture, perkstylePatch_adopted, perkstylePatch_deserted, perkstylePatch_adopted, perkstyle_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -5753,7 +5753,7 @@ async def sort_LoLGame_stats(connection: Connection, LoLMatchIDs: list[int], que
                                     CherryAugment: list[dict[str, Any]] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     CherryAugmentPatch_deserted: str = CherryAugmentPatch_adopted
-                                    CherryAugmentPatch_adopted = FindPostPatch(Patch(CherryAugmentPatch_adopted), versionList)
+                                    CherryAugmentPatch_adopted = FindPostPatch(Patch(CherryAugmentPatch_adopted), versionList, include = True)
                                     CherryAugment_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to Cherry augments of Patch %s ... Times tried: %d." %(CherryAugmentPatch_deserted, CherryAugment_recapture, CherryAugmentPatch_adopted, CherryAugmentPatch_deserted, CherryAugmentPatch_adopted, CherryAugment_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -5995,7 +5995,7 @@ async def sort_LoLGame_stats_sgp(connection: Connection, sgpSession: SGPSession,
                                     queue: list[dict[str, Any]] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     queuePatch_deserted: str = queuePatch_adopted
-                                    queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList)
+                                    queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList, include = True)
                                     queue_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to game modes of Patch %s ... Times tried: %d." %(queuePatch_deserted, queue_recapture, queuePatch_adopted, queuePatch_deserted, queuePatch_adopted, queue_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -6029,7 +6029,7 @@ async def sort_LoLGame_stats_sgp(connection: Connection, sgpSession: SGPSession,
                                     summonerIcon: list[dict[str, Any]] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     summonerIconPatch_deserted: str = summonerIconPatch_adopted
-                                    summonerIconPatch_adopted = FindPostPatch(Patch(summonerIconPatch_adopted), versionList)
+                                    summonerIconPatch_adopted = FindPostPatch(Patch(summonerIconPatch_adopted), versionList, include = True)
                                     summonerIcon_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL champions of Patch %s ... Times tried: %d." %(summonerIconPatch_deserted, summonerIcon_recapture, summonerIconPatch_adopted, summonerIconPatch_deserted, summonerIconPatch_adopted, summonerIcon_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -6059,7 +6059,7 @@ async def sort_LoLGame_stats_sgp(connection: Connection, sgpSession: SGPSession,
                                     LoLChampion: list[dict[str, Any]] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     LoLChampionPatch_deserted: str = LoLChampionPatch_adopted
-                                    LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList)
+                                    LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList, include = True)
                                     LoLChampion_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL champions of Patch %s ... Times tried: %d." %(LoLChampionPatch_deserted, LoLChampion_recapture, LoLChampionPatch_adopted, LoLChampionPatch_deserted, LoLChampionPatch_adopted, LoLChampion_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -6094,7 +6094,7 @@ async def sort_LoLGame_stats_sgp(connection: Connection, sgpSession: SGPSession,
                                     spell: list[dict[str, Any]] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     spellPatch_deserted: str = spellPatch_adopted
-                                    spellPatch_adopted = FindPostPatch(Patch(spellPatch_adopted), versionList)
+                                    spellPatch_adopted = FindPostPatch(Patch(spellPatch_adopted), versionList, include = True)
                                     spell_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to spells of Patch %s ... Times tried: %d." %(spellPatch_deserted, spell_recapture, spellPatch_adopted, spellPatch_deserted, spellPatch_adopted, spell_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -6129,7 +6129,7 @@ async def sort_LoLGame_stats_sgp(connection: Connection, sgpSession: SGPSession,
                                     LoLItem: list[dict[str, Any]] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     LoLItemPatch_deserted: str = LoLItemPatch_adopted
-                                    LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList)
+                                    LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList, include = True)
                                     LoLItem_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL items of Patch %s ... Times tried: %d." %(LoLItemPatch_deserted, LoLItem_recapture, LoLItemPatch_adopted, LoLItemPatch_deserted, LoLItemPatch_adopted, LoLItem_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -6170,7 +6170,7 @@ async def sort_LoLGame_stats_sgp(connection: Connection, sgpSession: SGPSession,
                                     perk: list[dict[str, Any]] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     perkPatch_deserted = perkPatch_adopted
-                                    perkPatch_adopted = FindPostPatch(Patch(perkPatch_adopted), versionList)
+                                    perkPatch_adopted = FindPostPatch(Patch(perkPatch_adopted), versionList, include = True)
                                     perk_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to perks of Patch %s ... Times tried: %d." %(perkPatch_deserted, perk_recapture, perkPatch_adopted, perkPatch_deserted, perkPatch_adopted, perk_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -6206,7 +6206,7 @@ async def sort_LoLGame_stats_sgp(connection: Connection, sgpSession: SGPSession,
                                     perkstyle: dict[str, Any] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     perkstylePatch_deserted = perkstylePatch_adopted
-                                    perkstylePatch_adopted = FindPostPatch(Patch(perkstylePatch_adopted), versionList)
+                                    perkstylePatch_adopted = FindPostPatch(Patch(perkstylePatch_adopted), versionList, include = True)
                                     perkstyle_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to perks of Patch %s ... Times tried: %d." %(perkstylePatch_deserted, perkstyle_recapture, perkstylePatch_adopted, perkstylePatch_deserted, perkstylePatch_adopted, perkstyle_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -6242,7 +6242,7 @@ async def sort_LoLGame_stats_sgp(connection: Connection, sgpSession: SGPSession,
                                     CherryAugment: list[dict[str, Any]] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     CherryAugmentPatch_deserted: str = CherryAugmentPatch_adopted
-                                    CherryAugmentPatch_adopted = FindPostPatch(Patch(CherryAugmentPatch_adopted), versionList)
+                                    CherryAugmentPatch_adopted = FindPostPatch(Patch(CherryAugmentPatch_adopted), versionList, include = True)
                                     CherryAugment_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to Cherry augments of Patch %s ... Times tried: %d." %(CherryAugmentPatch_deserted, CherryAugment_recapture, CherryAugmentPatch_adopted, CherryAugmentPatch_deserted, CherryAugmentPatch_adopted, CherryAugment_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -6375,7 +6375,7 @@ def sort_LoLGame_timeline(LoLGame_timeline: dict[str, Any], LoLGame_summary: dic
                         LoLChampion: list[dict[str, Any]] = source.json()
                     except requests.exceptions.JSONDecodeError:
                         LoLChampionPatch_deserted: str = LoLChampionPatch_adopted
-                        LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList)
+                        LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList, include = True)
                         LoLChampion_recapture = 1
                         logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL champions of Patch %s ... Times tried: %d." %(LoLChampionPatch_deserted, LoLChampion_recapture, LoLChampionPatch_adopted, LoLChampionPatch_deserted, LoLChampionPatch_adopted, LoLChampion_recapture), verbose = verbose)
                     except requests.exceptions.RequestException:
@@ -6471,7 +6471,7 @@ def sort_LoLGame_timeline(LoLGame_timeline: dict[str, Any], LoLGame_summary: dic
                         LoLItem: list[dict[str, Any]] = source.json()
                     except requests.exceptions.JSONDecodeError:
                         LoLItemPatch_deserted: str = LoLItemPatch_adopted
-                        LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList)
+                        LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList, include = True)
                         LoLItem_recapture = 1
                         logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL items of Patch %s ... Times tried: %d." %(LoLItemPatch_deserted, LoLItem_recapture, LoLItemPatch_adopted, LoLItemPatch_deserted, LoLItemPatch_adopted, LoLItem_recapture), verbose = verbose)
                     except requests.exceptions.RequestException:
@@ -6708,7 +6708,7 @@ async def sort_LoLGame_timeline_sgp(connection: Connection, LoLGame_timeline: di
                             LoLChampion: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             LoLChampionPatch_deserted: str = LoLChampionPatch_adopted
-                            LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList)
+                            LoLChampionPatch_adopted = FindPostPatch(Patch(LoLChampionPatch_adopted), versionList, include = True)
                             LoLChampion_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL champions of Patch %s ... Times tried: %d." %(LoLChampionPatch_deserted, LoLChampion_recapture, LoLChampionPatch_adopted, LoLChampionPatch_deserted, LoLChampionPatch_adopted, LoLChampion_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -6746,7 +6746,7 @@ async def sort_LoLGame_timeline_sgp(connection: Connection, LoLGame_timeline: di
                             LoLItem: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             LoLItemPatch_deserted: str = LoLItemPatch_adopted
-                            LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList)
+                            LoLItemPatch_adopted = FindPostPatch(Patch(LoLItemPatch_adopted), versionList, include = True)
                             LoLItem_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to LoL items of Patch %s ... Times tried: %d." %(LoLItemPatch_deserted, LoLItem_recapture, LoLItemPatch_adopted, LoLItemPatch_deserted, LoLItemPatch_adopted, LoLItem_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -7502,7 +7502,7 @@ async def sort_TFTHistory(connection: Connection, TFTHistory: dict[str, Any], cu
                                 queue: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 queuePatch_deserted: str = queuePatch_adopted
-                                queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList)
+                                queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList, include = True)
                                 queue_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to game modes of Patch %s ... Times tried: %d." %(queuePatch_deserted, queue_recapture, queuePatch_adopted, queuePatch_deserted, queuePatch_adopted, queue_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -7532,7 +7532,7 @@ async def sort_TFTHistory(connection: Connection, TFTHistory: dict[str, Any], cu
                                 TFTBasic: dict[str, Any] = source.json()
                             except requests.exceptions.JSONDecodeError: #存在版本合并更新的情况（Situation like merged update exists）
                                 TFTAugmentPatch_deserted: str = TFTAugmentPatch_adopted
-                                TFTAugmentPatch_adopted = FindPostPatch(Patch(TFTAugmentPatch_adopted), versionList)
+                                TFTAugmentPatch_adopted = FindPostPatch(Patch(TFTAugmentPatch_adopted), versionList, include = True)
                                 TFTAugment_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT augments of Patch %s ... Times tried: %d." %(TFTAugmentPatch_deserted, TFTAugment_recapture, TFTAugmentPatch_adopted, TFTAugmentPatch_deserted, TFTAugmentPatch_adopted, TFTAugment_recapture), verbose = verbose)
                             except requests.exceptions.RequestException: #如果重新获取数据的过程中出现网络异常，那么暂时先将原始数据导入工作表中（If a network error occurs when recapturing the data, then temporarily export the initial data into the worksheet）
@@ -7562,7 +7562,7 @@ async def sort_TFTHistory(connection: Connection, TFTHistory: dict[str, Any], cu
                                 TFTCompanion: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 TFTCompanionPatch_deserted: str = TFTCompanionPatch_adopted
-                                TFTCompanionPatch_adopted = FindPostPatch(Patch(TFTCompanionPatch_adopted), versionList)
+                                TFTCompanionPatch_adopted = FindPostPatch(Patch(TFTCompanionPatch_adopted), versionList, include = True)
                                 TFTCompanion_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT traits of Patch %s ... Times tried: %d." %(TFTCompanionPatch_deserted, TFTCompanion_recapture, TFTCompanionPatch_adopted, TFTCompanionPatch_deserted, TFTCompanionPatch_adopted, TFTCompanion_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -7592,7 +7592,7 @@ async def sort_TFTHistory(connection: Connection, TFTHistory: dict[str, Any], cu
                                 TFTTrait: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 TFTTraitPatch_deserted: str = TFTTraitPatch_adopted
-                                TFTTraitPatch_adopted = FindPostPatch(Patch(TFTTraitPatch_adopted), versionList)
+                                TFTTraitPatch_adopted = FindPostPatch(Patch(TFTTraitPatch_adopted), versionList, include = True)
                                 TFTTrait_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT traits of Patch %s ... Times tried: %d." %(TFTTraitPatch_deserted, TFTTrait_recapture, TFTTraitPatch_adopted, TFTTraitPatch_deserted, TFTTraitPatch_adopted, TFTTrait_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -7631,7 +7631,7 @@ async def sort_TFTHistory(connection: Connection, TFTHistory: dict[str, Any], cu
                                 TFTChampion: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 TFTChampionPatch_deserted: str = TFTChampionPatch_adopted
-                                TFTChampionPatch_adopted = FindPostPatch(Patch(TFTChampionPatch_adopted), versionList)
+                                TFTChampionPatch_adopted = FindPostPatch(Patch(TFTChampionPatch_adopted), versionList, include = True)
                                 TFTChampion_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT champions of Patch %s ... Times tried: %d." %(TFTChampionPatch_deserted, TFTChampion_recapture, TFTChampionPatch_adopted, TFTChampionPatch_deserted, TFTChampionPatch_adopted, TFTChampion_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -7678,7 +7678,7 @@ async def sort_TFTHistory(connection: Connection, TFTHistory: dict[str, Any], cu
                                     TFTItem: list[dict[str, Any]] = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     TFTItemPatch_deserted: str = TFTItemPatch_adopted
-                                    TFTItemPatch_adopted = FindPostPatch(Patch(TFTItemPatch_adopted), versionList)
+                                    TFTItemPatch_adopted = FindPostPatch(Patch(TFTItemPatch_adopted), versionList, include = True)
                                     TFTItem_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT items of Patch %s ... Times tried: %d." %(TFTItemPatch_deserted, TFTItem_recapture, TFTItemPatch_adopted, TFTItemPatch_deserted, TFTItemPatch_adopted, TFTItem_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException:
@@ -7704,7 +7704,7 @@ async def sort_TFTHistory(connection: Connection, TFTHistory: dict[str, Any], cu
                                     TFTBasic = source.json()
                                 except requests.exceptions.JSONDecodeError:
                                     TFTAugmentPatch_deserted = TFTAugmentPatch_adopted
-                                    TFTAugmentPatch_adopted = FindPostPatch(Patch(TFTAugmentPatch_adopted), versionList)
+                                    TFTAugmentPatch_adopted = FindPostPatch(Patch(TFTAugmentPatch_adopted), versionList, include = True)
                                     TFTAugment_recapture = 1
                                     logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT augments of Patch %s ... Times tried: %d." %(TFTAugmentPatch_deserted, TFTAugment_recapture, TFTAugmentPatch_adopted, TFTAugmentPatch_deserted, TFTAugmentPatch_adopted, TFTAugment_recapture), verbose = verbose)
                                 except requests.exceptions.RequestException: #如果重新获取数据的过程中出现网络异常，那么暂时先将原始数据导入工作表中（If a network error occurs when recapturing the data, then temporarily export the initial data into the worksheet）
@@ -8184,7 +8184,7 @@ async def sort_TFTGame_summary(connection: Connection, TFTGame_summary: dict[str
                             queue: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             queuePatch_deserted: str = queuePatch_adopted
-                            queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList)
+                            queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList, include = True)
                             queue_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to game modes of Patch %s ... Times tried: %d." %(queuePatch_deserted, queue_recapture, queuePatch_adopted, queuePatch_deserted, queuePatch_adopted, queue_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -8214,7 +8214,7 @@ async def sort_TFTGame_summary(connection: Connection, TFTGame_summary: dict[str
                             TFTBasic: dict[str, Any] = source.json()
                         except requests.exceptions.JSONDecodeError: #存在版本合并更新的情况（Situation like merged update exists）
                             TFTAugmentPatch_deserted: str = TFTAugmentPatch_adopted
-                            TFTAugmentPatch_adopted = FindPostPatch(Patch(TFTAugmentPatch_adopted), versionList)
+                            TFTAugmentPatch_adopted = FindPostPatch(Patch(TFTAugmentPatch_adopted), versionList, include = True)
                             TFTAugment_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT augments of Patch %s ... Times tried: %d." %(TFTAugmentPatch_deserted, TFTAugment_recapture, TFTAugmentPatch_adopted, TFTAugmentPatch_deserted, TFTAugmentPatch_adopted, TFTAugment_recapture), verbose = verbose)
                         except requests.exceptions.RequestException: #如果重新获取数据的过程中出现网络异常，那么暂时先将原始数据导入工作表中（If a network error occurs when recapturing the data, then temporarily export the initial data into the worksheet）
@@ -8244,7 +8244,7 @@ async def sort_TFTGame_summary(connection: Connection, TFTGame_summary: dict[str
                             TFTCompanion: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             TFTCompanionPatch_deserted: str = TFTCompanionPatch_adopted
-                            TFTCompanionPatch_adopted = FindPostPatch(Patch(TFTCompanionPatch_adopted), versionList)
+                            TFTCompanionPatch_adopted = FindPostPatch(Patch(TFTCompanionPatch_adopted), versionList, include = True)
                             TFTCompanion_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT traits of Patch %s ... Times tried: %d." %(TFTCompanionPatch_deserted, TFTCompanion_recapture, TFTCompanionPatch_adopted, TFTCompanionPatch_deserted, TFTCompanionPatch_adopted, TFTCompanion_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -8274,7 +8274,7 @@ async def sort_TFTGame_summary(connection: Connection, TFTGame_summary: dict[str
                             TFTTrait: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             TFTTraitPatch_deserted: str = TFTTraitPatch_adopted
-                            TFTTraitPatch_adopted = FindPostPatch(Patch(TFTTraitPatch_adopted), versionList)
+                            TFTTraitPatch_adopted = FindPostPatch(Patch(TFTTraitPatch_adopted), versionList, include = True)
                             TFTTrait_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT traits of Patch %s ... Times tried: %d." %(TFTTraitPatch_deserted, TFTTrait_recapture, TFTTraitPatch_adopted, TFTTraitPatch_deserted, TFTTraitPatch_adopted, TFTTrait_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -8313,7 +8313,7 @@ async def sort_TFTGame_summary(connection: Connection, TFTGame_summary: dict[str
                             TFTChampion: list[dict[str, Any]] = source.json()
                         except requests.exceptions.JSONDecodeError:
                             TFTChampionPatch_deserted = TFTChampionPatch_adopted
-                            TFTChampionPatch_adopted = FindPostPatch(Patch(TFTChampionPatch_adopted), versionList)
+                            TFTChampionPatch_adopted = FindPostPatch(Patch(TFTChampionPatch_adopted), versionList, include = True)
                             TFTChampion_recapture = 1
                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT champions of Patch %s ... Times tried: %d." %(TFTChampionPatch_deserted, TFTChampion_recapture, TFTChampionPatch_adopted, TFTChampionPatch_deserted, TFTChampionPatch_adopted, TFTChampion_recapture), verbose = verbose)
                         except requests.exceptions.RequestException:
@@ -8361,7 +8361,7 @@ async def sort_TFTGame_summary(connection: Connection, TFTGame_summary: dict[str
                                 TFTItem: list[dict[str, Any]] = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 TFTItemPatch_deserted: str = TFTItemPatch_adopted
-                                TFTItemPatch_adopted = FindPostPatch(Patch(TFTItemPatch_adopted), versionList)
+                                TFTItemPatch_adopted = FindPostPatch(Patch(TFTItemPatch_adopted), versionList, include = True)
                                 TFTItem_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT items of Patch %s ... Times tried: %d." %(TFTItemPatch_deserted, TFTItem_recapture, TFTItemPatch_adopted, TFTItemPatch_deserted, TFTItemPatch_adopted, TFTItem_recapture), verbose = verbose)
                             except requests.exceptions.RequestException:
@@ -8387,7 +8387,7 @@ async def sort_TFTGame_summary(connection: Connection, TFTGame_summary: dict[str
                                 TFTBasic = source.json()
                             except requests.exceptions.JSONDecodeError:
                                 TFTAugmentPatch_deserted = TFTAugmentPatch_adopted
-                                TFTAugmentPatch_adopted = FindPostPatch(Patch(TFTAugmentPatch_adopted), versionList)
+                                TFTAugmentPatch_adopted = FindPostPatch(Patch(TFTAugmentPatch_adopted), versionList, include = True)
                                 TFTAugment_recapture = 1
                                 logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT augments of Patch %s ... Times tried: %d." %(TFTAugmentPatch_deserted, TFTAugment_recapture, TFTAugmentPatch_adopted, TFTAugmentPatch_deserted, TFTAugmentPatch_adopted, TFTAugment_recapture), verbose = verbose)
                             except requests.exceptions.RequestException: #如果重新获取数据的过程中出现网络异常，那么暂时先将原始数据导入工作表中（If a network error occurs when recapturing the data, then temporarily export the initial data into the worksheet）
@@ -8572,7 +8572,7 @@ async def sort_TFTGame_stats(connection: Connection, sgpSession: SGPSession, TFT
                                         queue: list[dict[str, Any]] = source.json()
                                     except requests.exceptions.JSONDecodeError:
                                         queuePatch_deserted: str = queuePatch_adopted
-                                        queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList)
+                                        queuePatch_adopted = FindPostPatch(Patch(queuePatch_adopted), versionList, include = True)
                                         queue_recapture = 1
                                         logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to game modes of Patch %s ... Times tried: %d." %(queuePatch_deserted, queue_recapture, queuePatch_adopted, queuePatch_deserted, queuePatch_adopted, queue_recapture), verbose = verbose)
                                     except requests.exceptions.RequestException:
@@ -8602,7 +8602,7 @@ async def sort_TFTGame_stats(connection: Connection, sgpSession: SGPSession, TFT
                                         TFTBasic: dict[str, Any] = source.json()
                                     except requests.exceptions.JSONDecodeError: #存在版本合并更新的情况（Situation like merged update exists）
                                         TFTAugmentPatch_deserted: str = TFTAugmentPatch_adopted
-                                        TFTAugmentPatch_adopted = FindPostPatch(Patch(TFTAugmentPatch_adopted), versionList)
+                                        TFTAugmentPatch_adopted = FindPostPatch(Patch(TFTAugmentPatch_adopted), versionList, include = True)
                                         TFTAugment_recapture = 1
                                         logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT augments of Patch %s ... Times tried: %d." %(TFTAugmentPatch_deserted, TFTAugment_recapture, TFTAugmentPatch_adopted, TFTAugmentPatch_deserted, TFTAugmentPatch_adopted, TFTAugment_recapture), verbose = verbose)
                                     except requests.exceptions.RequestException: #如果重新获取数据的过程中出现网络异常，那么暂时先将原始数据导入工作表中（If a network error occurs when recapturing the data, then temporarily export the initial data into the worksheet）
@@ -8632,7 +8632,7 @@ async def sort_TFTGame_stats(connection: Connection, sgpSession: SGPSession, TFT
                                         TFTCompanion: list[dict[str, Any]] = source.json()
                                     except requests.exceptions.JSONDecodeError:
                                         TFTCompanionPatch_deserted: str = TFTCompanionPatch_adopted
-                                        TFTCompanionPatch_adopted = FindPostPatch(Patch(TFTCompanionPatch_adopted), versionList)
+                                        TFTCompanionPatch_adopted = FindPostPatch(Patch(TFTCompanionPatch_adopted), versionList, include = True)
                                         TFTCompanion_recapture = 1
                                         logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT traits of Patch %s ... Times tried: %d." %(TFTCompanionPatch_deserted, TFTCompanion_recapture, TFTCompanionPatch_adopted, TFTCompanionPatch_deserted, TFTCompanionPatch_adopted, TFTCompanion_recapture), verbose = verbose)
                                     except requests.exceptions.RequestException:
@@ -8662,7 +8662,7 @@ async def sort_TFTGame_stats(connection: Connection, sgpSession: SGPSession, TFT
                                         TFTTrait: list[dict[str, Any]] = source.json()
                                     except requests.exceptions.JSONDecodeError:
                                         TFTTraitPatch_deserted: str = TFTTraitPatch_adopted
-                                        TFTTraitPatch_adopted = FindPostPatch(Patch(TFTTraitPatch_adopted), versionList)
+                                        TFTTraitPatch_adopted = FindPostPatch(Patch(TFTTraitPatch_adopted), versionList, include = True)
                                         TFTTrait_recapture = 1
                                         logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT traits of Patch %s ... Times tried: %d." %(TFTTraitPatch_deserted, TFTTrait_recapture, TFTTraitPatch_adopted, TFTTraitPatch_deserted, TFTTraitPatch_adopted, TFTTrait_recapture), verbose = verbose)
                                     except requests.exceptions.RequestException:
@@ -8701,7 +8701,7 @@ async def sort_TFTGame_stats(connection: Connection, sgpSession: SGPSession, TFT
                                         TFTChampion: list[dict[str, Any]] = source.json()
                                     except requests.exceptions.JSONDecodeError:
                                         TFTChampionPatch_deserted: str = TFTChampionPatch_adopted
-                                        TFTChampionPatch_adopted = FindPostPatch(Patch(TFTChampionPatch_adopted), versionList)
+                                        TFTChampionPatch_adopted = FindPostPatch(Patch(TFTChampionPatch_adopted), versionList, include = True)
                                         TFTChampion_recapture = 1
                                         logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT champions of Patch %s ... Times tried: %d." %(TFTChampionPatch_deserted, TFTChampion_recapture, TFTChampionPatch_adopted, TFTChampionPatch_deserted, TFTChampionPatch_adopted, TFTChampion_recapture), verbose = verbose)
                                     except requests.exceptions.RequestException:
@@ -8749,7 +8749,7 @@ async def sort_TFTGame_stats(connection: Connection, sgpSession: SGPSession, TFT
                                             TFTItem: list[dict[str, Any]] = source.json()
                                         except requests.exceptions.JSONDecodeError:
                                             TFTItemPatch_deserted = TFTItemPatch_adopted
-                                            TFTItemPatch_adopted = FindPostPatch(Patch(TFTItemPatch_adopted), versionList)
+                                            TFTItemPatch_adopted = FindPostPatch(Patch(TFTItemPatch_adopted), versionList, include = True)
                                             TFTItem_recapture = 1
                                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT items of Patch %s ... Times tried: %d." %(TFTItemPatch_deserted, TFTItem_recapture, TFTItemPatch_adopted, TFTItemPatch_deserted, TFTItemPatch_adopted, TFTItem_recapture), verbose = verbose)
                                         except requests.exceptions.RequestException:
@@ -8775,7 +8775,7 @@ async def sort_TFTGame_stats(connection: Connection, sgpSession: SGPSession, TFT
                                             TFTBasic = source.json()
                                         except requests.exceptions.JSONDecodeError:
                                             TFTAugmentPatch_deserted = TFTAugmentPatch_adopted
-                                            TFTAugmentPatch_adopted = FindPostPatch(Patch(TFTAugmentPatch_adopted), versionList)
+                                            TFTAugmentPatch_adopted = FindPostPatch(Patch(TFTAugmentPatch_adopted), versionList, include = True)
                                             TFTAugment_recapture = 1
                                             logPrint("%s版本文件不存在！正在第%s次尝试转至%s版本……\n%s patch file doesn't exist! Changing to TFT augments of Patch %s ... Times tried: %d." %(TFTAugmentPatch_deserted, TFTAugment_recapture, TFTAugmentPatch_adopted, TFTAugmentPatch_deserted, TFTAugmentPatch_adopted, TFTAugment_recapture), verbose = verbose)
                                         except requests.exceptions.RequestException: #如果重新获取数据的过程中出现网络异常，那么暂时先将原始数据导入工作表中（If a network error occurs when recapturing the data, then temporarily export the initial data into the worksheet）

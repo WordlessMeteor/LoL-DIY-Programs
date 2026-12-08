@@ -43,7 +43,7 @@ else:
 # 作者（Author）：          WordlessMeteor
 # 主页（Home page）：       https://github.com/WordlessMeteor/LoL-DIY-Programs/
 # 鸣谢（Acknowledgement）： XHXIAIEIN, Awesome丶ABC
-# 更新（Last update）：     2026/11/02
+# 更新（Last update）：     2026/12/08
 #=============================================================================
 
 #-----------------------------------------------------------------------------
@@ -181,6 +181,7 @@ def prepare_data_resources(platformId: str, locale: str) -> tuple[bool, bool]:
                     patches_dict[bigPatch] = []
             for i in range(len(bigPatches)):
                 patches_dict[str(bigPatches[i])].append(str(smallPatches[i]))
+            bigPatches.reverse() #把大版本号列表改为升序排列（Change the big patch list so that it's in ascending order）
             #下面获取游戏模式数据（The following code get game mode data）
             try:
                 logPrint("正在加载游戏模式信息……\nLoading game mode information from CommunityDragon...")
@@ -746,6 +747,7 @@ def prepare_data_resources(platformId: str, locale: str) -> tuple[bool, bool]:
                                     patches_dict[bigPatch] = []
                             for i in range(len(bigPatches)):
                                 patches_dict[str(bigPatches[i])].append(str(smallPatches[i]))
+                            bigPatches.reverse() #把大版本号列表改为升序排列（Change the big patch list so that it's in ascending order）
                 #下面获取游戏模式数据（The following code get game mode data）
                 if not offline_files_loaded["queue"]:
                     try:
