@@ -4273,19 +4273,19 @@ def generate_LoLGameSummary_records_sgp(LoLGame_summary_data: dict[str, list[Any
                     to_append = challenges.get(key.split()[1], "")
             else:
                 to_append = ""
-        elif i <= 577: #任务子键（`missions`' subkeys）
+        elif i <= 584: #任务子键（`missions`' subkeys）
             subkey: str = key.split()[1]
-            if i >= 557 and i <= 568: #任务：玩家得分相关键（Mission: PlayerScore related keys）
+            if i >= 564 and i <= 575: #任务：玩家得分相关键（Mission: PlayerScore related keys）
                 to_append = missions.get(subkey, missions.get(decapitalize(subkey), ""))
             else:
                 to_append = missions.get(subkey, "")
-        elif i <= 634: #符文子键（`perks`' subkeys）
-            if i == 581: #主系序号（`perkPrimaryStyle`）
+        elif i <= 641: #符文子键（`perks`' subkeys）
+            if i == 588: #主系序号（`perkPrimaryStyle`）
                 to_append = stats["perks"]["styles"][0]["style"] if "perks" in stats and "styles" in stats["perks"] and len(stats["perks"]["styles"]) >= 1 else ""
-            elif i >= 582 and i <= 597: #主系符文相关键（Primary style's perk related keys）
-                perkCount: int = 1 + (i - 582) // 4
+            elif i >= 589 and i <= 604: #主系符文相关键（Primary style's perk related keys）
+                perkCount: int = 1 + (i - 589) // 4
                 if "perks" in stats and "styles" in stats["perks"] and len(stats["perks"]["styles"]) >= 1 and "selections" in stats["perks"]["styles"][0] and len(stats["perks"]["styles"][0]["selections"]) >= perkCount:
-                    remainder: int = (i - 582) % 4
+                    remainder: int = (i - 589) % 4
                     perk: dict[str, int] = stats["perks"]["styles"][0]["selections"][perkCount - 1]
                     if remainder == 0: #符文序号相关键（PerkId related keys）
                         to_append = perk["perk"]
@@ -4293,12 +4293,12 @@ def generate_LoLGameSummary_records_sgp(LoLGame_summary_data: dict[str, list[Any
                         to_append = perk[f"var{remainder}"]
                 else:
                     to_append = ""
-            elif i == 598: #副系序号（`perkSubStyle`）
+            elif i == 605: #副系序号（`perkSubStyle`）
                 to_append = stats["perks"]["styles"][1]["style"] if "perks" in stats and "styles" in stats["perks"] and len(stats["perks"]["styles"]) >= 2 else ""
-            elif i >= 599 and i <= 606: #副系符文相关键（Substyle's perk related keys）
-                perkCount: int = 1 + (i - 599) // 4
+            elif i >= 606 and i <= 613: #副系符文相关键（Substyle's perk related keys）
+                perkCount: int = 1 + (i - 606) // 4
                 if "perks" in stats and "styles" in stats["perks"] and len(stats["perks"]["styles"]) >= 1 and "selections" in stats["perks"]["styles"][1] and len(stats["perks"]["styles"][0]["selections"]) >= perkCount:
-                    remainder: int = (i - 599) % 4
+                    remainder: int = (i - 606) % 4
                     perk: dict[str, int] = stats["perks"]["styles"][1]["selections"][perkCount - 1]
                     if remainder == 0: #符文序号相关键（PerkId related keys）
                         to_append = perk["perk"]
@@ -4306,18 +4306,18 @@ def generate_LoLGameSummary_records_sgp(LoLGame_summary_data: dict[str, list[Any
                         to_append = perk[f"var{remainder}"]
                 else:
                     to_append = ""
-            elif i >= 607 and i <= 612 or i >= 615 and i <= 626 or i >= 629: #属性符文子键（`statPerks`' subkeys）
+            elif i >= 614 and i <= 619 or i >= 622 and i <= 633 or i >= 636: #属性符文子键（`statPerks`' subkeys）
                 perkId_got: bool = False
                 perkId: int = 0
                 perkVar1: int = 0
                 perkVar2: int = 0
                 perkVar3: int = 0
-                if i >= 607 and i <= 612: #属性符文子键（`statPerks`' subkeys）
+                if i >= 614 and i <= 619: #属性符文子键（`statPerks`' subkeys）
                     subkey = key.split("_")[0].split()[1]
                     if "perks" in stats and "statPerks" in stats["perks"] and subkey in stats["perks"]["statPerks"]:
                         perkId = stats["perks"]["statPerks"][subkey]
                         perkId_got = True
-                elif i >= 615 and i <= 626: #主系符文子键（Primary style's perk's subkeys）
+                elif i >= 622 and i <= 633: #主系符文子键（Primary style's perk's subkeys）
                     perkCount: int = int(key.split("_")[0].split()[1][-1])
                     if "perks" in stats and "styles" in stats["perks"] and len(stats["perks"]["styles"]) >= 1 and "selections" in stats["perks"]["styles"][0] and len(stats["perks"]["styles"][0]["selections"]) >= perkCount:
                         perk: dict[str, int] = stats["perks"]["styles"][0]["selections"][perkCount - 1]
@@ -4346,13 +4346,13 @@ def generate_LoLGameSummary_records_sgp(LoLGame_summary_data: dict[str, list[Any
                         if not perkId in unmapped_keys["perk"]:
                             unmapped_keys["perk"].add(perkId)
                             logPrint("【%d. %s】对局%d（对局版本：%s）符文信息（%d）获取失败！将采用原始数据！\n[%d. %s] Runes information (%d) of Match %d (gameVersion: %s) capture failed! The original data will be used for this match!" %(i, key, matchId, version, perkId, i, key, perkId, matchId, version), verbose = verbose)
-                        to_append = perkId if i <= 609 or i >= 619 and i <= 622 or i == 631 or i == 632 else ""
+                        to_append = perkId if i <= 616 or i >= 626 and i <= 629 or i == 638 or i == 639 else ""
                 else:
                     to_append = ""
-            elif i in {613, 614, 627, 628}: #符文系相关键（Perkstyle related keys）
+            elif i in {620, 621, 634, 635}: #符文系相关键（Perkstyle related keys）
                 perkstyleId_got: bool = False
                 perkstyleId: int = 0
-                if i == 613 or i == 614: #主系相关键（Primary style related keys）
+                if i == 620 or i == 621: #主系相关键（Primary style related keys）
                     if "perks" in stats and "styles" in stats["perks"] and len(stats["perks"]["styles"]) >= 1 and "style" in stats["perks"]["styles"][0]:
                         perkstyleId = stats["perks"]["styles"][0]["style"]
                         perkstyleId_got = True
@@ -4369,7 +4369,7 @@ def generate_LoLGameSummary_records_sgp(LoLGame_summary_data: dict[str, list[Any
                         if not perkstyleId in unmapped_keys["perkstyle"]:
                             unmapped_keys["perkstyle"].add(perkstyleId)
                             logPrint("【%d. %s】对局%d（对局版本：%s）符文系信息（%d）获取失败！将采用原始数据！\n[%d. %s] Perkstyle information (%d) of Match %d (gameVersion: %s) capture failed! The original data will be used for this match!" %(i, key, matchId, version, perkstyleId, i, key, perkstyleId, matchId, version), verbose = verbose)
-                        to_append = perkstyleId if i == 613 or i == 627 else ""
+                        to_append = perkstyleId if i == 620 or i == 634 else ""
                 else:
                     to_append = ""
             else:
@@ -4377,14 +4377,14 @@ def generate_LoLGameSummary_records_sgp(LoLGame_summary_data: dict[str, list[Any
                     to_append = stats["perks"]["statPerks"][key.split()[1]]
                 else:
                     to_append = ""
-        elif i <= 638:
+        elif i <= 645:
             if bans == []: #修改说明：以前判断禁用数据是否为空是通过禁用模式进行的，如果禁用模式是经典策略就记录禁用信息，否则直接追加空值到列表中。但是在终极魔典中，先前版本记录禁用信息，后来却不记录了。因此，这里判断禁用数据是否为空，直接通过判断bans是否为空【Modification note: To judge whether the ban information of a match is empty, banMode (teams\bans) is used: if banMode is StandardBanStrategy, record the ban information; otherwise, append empty values to the list (by player_count times). But in Ultbook, ban information is recorded in previous versions but not anymore recorded later. Therefore, to judge whether the ban information is empty, whether the variable bans is empty is directly checked】
                 to_append = ""
             else:
                 if LoLGame_summary_json["queueId"] == 0 or LoLGame_summary_json["gameMode"] == "JADE":
                     if stats["teamId"] == 100:
                         if not legacy_banData_appended[100]:
-                            if i == 635:
+                            if i == 642:
                                 to_append = list(map(lambda x: x["championId"], bans_team100))
                             else:
                                 championIds: list[int] = list(map(lambda x: x["championId"], bans_team100))
@@ -4396,15 +4396,15 @@ def generate_LoLGameSummary_records_sgp(LoLGame_summary_data: dict[str, list[Any
                                         if not championId in unmapped_keys["LoLChampion"]:
                                             unmapped_keys["LoLChampion"].add(championId)
                                             logPrint("【%d. %s】对局%d（对局版本：%s）英雄信息（%d）获取失败！将采用原始数据！\n[%d. %s] Champion information (%d) of Match %d (gameVersion: %s) capture failed! The original data will be used for this match!" %(i, key, matchId, version, championId, i, key, championId, matchId, version), verbose = verbose)
-                                        championNames.append(championId if i == 636 else "")
+                                        championNames.append(championId if i == 643 else "")
                                 to_append = championNames
-                            if i == 638:
+                            if i == 645:
                                 legacy_banData_appended[100] = True
                         else:
                             to_append = ""
                     elif stats["teamId"] == 200:
                         if not legacy_banData_appended[200]:
-                            if i == 635:
+                            if i == 642:
                                 to_append = list(map(lambda x: x["championId"], bans_team200))
                             else:
                                 championIds = list(map(lambda x: x["championId"], bans_team200))
@@ -4416,9 +4416,9 @@ def generate_LoLGameSummary_records_sgp(LoLGame_summary_data: dict[str, list[Any
                                         if not championId in unmapped_keys["LoLChampion"]:
                                             unmapped_keys["LoLChampion"].add(championId)
                                             logPrint("【%d. %s】对局%d（对局版本：%s）英雄信息（%d）获取失败！将采用原始数据！\n[%d. %s] Champion information (%d) of Match %d (gameVersion: %s) capture failed! The original data will be used for this match!" %(i, key, matchId, version, championId, i, key, championId, matchId, version), verbose = verbose)
-                                        championNames.append(championId if i == 636 else "")
+                                        championNames.append(championId if i == 643 else "")
                                 to_append = championNames
-                            if i == 638:
+                            if i == 645:
                                 legacy_banData_appended[200] = True
                         else:
                             to_append = ""
@@ -4428,7 +4428,7 @@ def generate_LoLGameSummary_records_sgp(LoLGame_summary_data: dict[str, list[Any
                     if bans[participantIndex]["championId"] == -1:
                         to_append = ""
                     else:
-                        if i == 635:
+                        if i == 642:
                             to_append = bans[participantIndex]["championId"]
                         else:
                             championId = bans[participantIndex]["championId"]
@@ -4438,13 +4438,13 @@ def generate_LoLGameSummary_records_sgp(LoLGame_summary_data: dict[str, list[Any
                                 if not championId in unmapped_keys["LoLChampion"]:
                                     unmapped_keys["LoLChampion"].add(championId)
                                     logPrint("【%d. %s】对局%d（对局版本：%s）英雄信息（%d）获取失败！将采用原始数据！\n[%d. %s] Champion information (%d) of Match %d (gameVersion: %s) capture failed! The original data will be used for this match!" %(i, key, matchId, version, championId, i, key, championId, matchId, version), verbose = verbose)
-                                to_append = championId if i == 636 else ""
-        elif i == 639: #是否队友？（`isAlly`）
+                                to_append = championId if i == 643 else ""
+        elif i == 646: #是否队友？（`isAlly`）
             to_append = current_participantId != 0 and (LoLGame_summary_json["gameMode"] == "CHERRY" and stats["playerSubteamId"] == current_participant["playerSubteamId"] or LoLGame_summary_json["gameMode"] != "CHERRY" and stats["teamId"] == current_participant["teamId"])
         else: #对局概要转换键（Keys transformed according to game summary）
             subkey = key.split("_")[0]
             if key.endswith("_percent"): #团队占比键（Team percentage keys）
-                if i == 738: #英雄技能总施放次数占比（`totalSpellCasts_percent`）
+                if i == 745: #英雄技能总施放次数占比（`totalSpellCasts_percent`）
                     subkeyList: list[str] = ["spell1Casts", "spell2Casts", "spell3Casts", "spell4Casts"]
                     self_stat: int | float = 0
                     for subkey in subkeyList:
@@ -4453,10 +4453,10 @@ def generate_LoLGameSummary_records_sgp(LoLGame_summary_data: dict[str, list[Any
                     for participant in team_participants:
                         for subkey in subkeyList:
                             total_stat += participant.get(subkey, 0)
-                elif i == 739: #击杀参与率（`KP_percent`）
+                elif i == 746: #击杀参与率（`KP_percent`）
                     self_stat = stats.get("kills", 0) + stats.get("assists", 0)
                     total_stat = sum(map(lambda x: x.get("kills", 0), team_participants))
-                elif i == 740: #补刀数占比（`CS_percent`）
+                elif i == 747: #补刀数占比（`CS_percent`）
                     self_stat = stats.get("totalMinionsKilled", 0) + stats.get("neutralMinionsKilled", 0)
                     total_stat = sum(map(lambda x: x.get("totalMinionsKilled", 0) + x.get("neutralMinionsKilled", 0), team_participants))
                 else:
@@ -4465,7 +4465,7 @@ def generate_LoLGameSummary_records_sgp(LoLGame_summary_data: dict[str, list[Any
                 value = 0 if total_stat == 0 else self_stat / total_stat
                 to_append = value
             else: #位次键（Order keys）
-                if i == 840: #英雄技能总施放次数位次（`totalSpellCasts_order`）
+                if i == 847: #英雄技能总施放次数位次（`totalSpellCasts_order`）
                     subkeyList = ["spell1Casts", "spell2Casts", "spell3Casts", "spell4Casts"]
                     self_stat = 0
                     for subkey in subkeyList:
@@ -4476,24 +4476,24 @@ def generate_LoLGameSummary_records_sgp(LoLGame_summary_data: dict[str, list[Any
                         for subkey in subkeyList:
                             participant_stat += participant.get(subkey, 0)
                         stat_list.append(participant_stat)
-                elif i == 841: #战损比位次（`KDA_order`）
+                elif i == 848: #战损比位次（`KDA_order`）
                     self_stat = (stats.get("kills", 0) + stats.get("assists", 0)) / max(1, stats.get("deaths", 0))
                     stat_list = sorted(map(lambda x: (x.get("kills", 0) + x.get("assists")) / max(1, x.get("deaths", 0)), team_participants), reverse = True)
-                elif i == 842: #击杀参与率位次（`KP_order`）
+                elif i == 849: #击杀参与率位次（`KP_order`）
                     self_stat = stats.get("kills", 0) + stats.get("assists", 0)
                     stat_list = sorted(map(lambda x: x.get("kills", 0) + x.get("assists", 0), team_participants), reverse = True)
-                elif i == 843: #补刀数位次（`CS_order`）
+                elif i == 850: #补刀数位次（`CS_order`）
                     self_stat = stats.get("totalMinionsKilled", 0) + stats.get("neutralMinionsKilled", 0)
                     stat_list = sorted(map(lambda x: x.get("totalMinionsKilled", 0) + x.get("neutralMinionsKilled", 0), team_participants), reverse = True)
-                elif i == 844: #伤害转化率位次（`D/G_order`）
+                elif i == 851: #伤害转化率位次（`D/G_order`）
                     self_stat = 0 if stats.get("goldEarned", 0) == 0 else stats.get("totalDamageDealtToChampions", 0) / stats["goldEarned"]
                     stat_list = sorted(map(lambda x: 0 if x.get("goldEarned", 0) == 0 else x.get("totalDamageDealtToChampions", 0) / x["goldEarned"], team_participants), reverse = True)
-                elif i == 845: #金币利用率位次（`GUE_order`）
+                elif i == 852: #金币利用率位次（`GUE_order`）
                     self_stat = 0 if stats.get("goldEarned", 0) == 0 else stats.get("goldSpent", 0) / stats["goldEarned"]
                     stat_list = sorted(map(lambda x: 0 if x.get("goldEarned", 0) == 0 else x.get("goldSpent", 0) / x["goldEarned"], team_participants), reverse = True)
                 else:
                     self_stat = stats.get(subkey, 0)
-                    stat_list = sorted(map(lambda x: x.get(subkey, 0), team_participants), reverse = i != 770) #死亡次数越低，死亡位次越小（For deaths, the lower the number of deaths is, the smaller the death order is）
+                    stat_list = sorted(map(lambda x: x.get(subkey, 0), team_participants), reverse = i != 777) #死亡次数越低，死亡位次越小（For deaths, the lower the number of deaths is, the smaller the death order is）
                 to_append = 0 if len(set(stat_list)) == 1 else stat_list.index(self_stat) + 1 #当所有人的数据一样时，则不用比较位次（When some stat of every player is the same, there's no need to compare it）
         LoLGame_summary_data[key].append(to_append)
     return LoLGame_summary_data
@@ -5347,7 +5347,7 @@ def sort_LoLGame_summary_sgp(LoLGame_summary: dict[str, Any], queues: dict[int, 
                     key: str = LoLGame_summary_header_keys[j]
                     LoLGame_stat_data[key].append(LoLGame_summary_data[key][-1]) #直接添加最近一次追加的数据，以简化代码（Directly append the recently appended data to simplify the code）
     #数据框列序整理（Dataframe column ordering）
-    LoLGame_summary_statistics_output_order: list[int] = [228, 219, 112, 639, 148, 131, 132, 146, 128, 147, 68, 21, 185, 54, 636, 637, 96, 133, 125, 82, 152, 135, 52, 51, 55, 224, 225, 187, 188, 189, 190, 191, 192, 193, 222, 201, 213, 202, 214, 203, 215, 204, 216, 205, 217, 206, 218, 95, 64, 45, 231, 232, 235, 236, 98, 94, 99, 49, 72, 71, 74, 73, 66, 167, 129, 113, 174, 153, 164, 157, 115, 102, 169, 156, 114, 101, 168, 97, 61, 60, 58, 59, 161, 162, 166, 158, 159, 116, 103, 170, 62, 176, 179, 178, 136, 177, 65, 79, 233, 80, 234, 93, 57, 163, 105, 155, 160, 171, 172, 83, 84, 106, 108, 173, 85, 107, 67, 47, 109, 110, 100, 48, 56, 78, 130, 127, 111, 43, 44, 104, 69, 70, 175, 63, 46, 81, 154, 165, 137, 139, 141, 142, 229, 144, 145, 613, 627, 619, 615, 620, 616, 621, 617, 622, 618, 631, 629, 632, 630, 609, 607, 608, 180, 50, 149, 150, 75, 76, 77, 183, 182, 181, 237, 117, 143, 683, 669, 654, 739, 685, 682, 686, 658, 671, 726, 703, 698, 732, 712, 723, 716, 700, 689, 728, 715, 699, 688, 727, 684, 666, 665, 663, 664, 720, 721, 725, 717, 718, 701, 690, 729, 667, 734, 737, 736, 705, 735, 670, 676, 677, 681, 662, 722, 692, 714, 719, 740, 730, 731, 679, 680, 693, 694, 672, 656, 695, 696, 687, 657, 661, 675, 704, 702, 697, 652, 653, 691, 673, 674, 733, 668, 655, 678, 713, 724, 706, 707, 708, 709, 738, 710, 711, 813, 761, 760, 784, 770, 755, 841, 842, 844, 786, 783, 787, 759, 772, 828, 804, 799, 834, 814, 825, 818, 801, 790, 830, 817, 800, 789, 829, 785, 767, 766, 764, 765, 822, 823, 827, 819, 820, 802, 791, 831, 768, 836, 839, 838, 806, 837, 771, 777, 778, 845, 782, 763, 824, 793, 821, 816, 843, 832, 833, 780, 781, 773, 757, 796, 797, 794, 795, 788, 758, 762, 776, 805, 803, 798, 753, 754, 792, 774, 775, 835, 769, 756, 779, 815, 826, 807, 808, 809, 810, 840, 811, 812, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 382, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 383, 284, 285, 286, 384, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 385, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 386, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574, 575, 576, 577, 238]
+    LoLGame_summary_statistics_output_order: list[int] = [228, 219, 112, 646, 148, 131, 132, 146, 128, 147, 68, 21, 185, 54, 643, 644, 96, 133, 125, 82, 152, 135, 52, 51, 55, 224, 225, 187, 188, 189, 190, 191, 192, 193, 222, 201, 213, 202, 214, 203, 215, 204, 216, 205, 217, 206, 218, 95, 64, 45, 231, 232, 235, 236, 98, 94, 99, 49, 72, 71, 74, 73, 66, 167, 129, 113, 174, 153, 164, 157, 115, 102, 169, 156, 114, 101, 168, 97, 61, 60, 58, 59, 161, 162, 166, 158, 159, 116, 103, 170, 62, 176, 179, 178, 136, 177, 65, 79, 233, 80, 234, 93, 57, 163, 105, 155, 160, 171, 172, 83, 84, 106, 108, 173, 85, 107, 67, 47, 109, 110, 100, 48, 56, 78, 130, 127, 111, 43, 44, 104, 69, 70, 175, 63, 46, 81, 154, 165, 137, 139, 141, 142, 229, 144, 145, 620, 634, 626, 622, 627, 623, 628, 624, 629, 625, 638, 636, 639, 637, 616, 614, 615, 180, 50, 149, 150, 75, 76, 77, 183, 182, 181, 237, 117, 143, 690, 676, 661, 746, 692, 689, 693, 665, 678, 733, 710, 705, 739, 719, 730, 723, 707, 696, 735, 722, 706, 695, 734, 691, 673, 672, 670, 671, 727, 728, 732, 724, 725, 708, 697, 736, 674, 741, 744, 743, 712, 742, 677, 683, 684, 688, 669, 729, 699, 721, 726, 747, 737, 738, 686, 687, 700, 701, 679, 663, 702, 703, 694, 664, 668, 682, 711, 709, 704, 659, 660, 698, 680, 681, 740, 675, 662, 685, 720, 731, 713, 714, 715, 716, 745, 717, 718, 820, 768, 767, 791, 777, 762, 848, 849, 851, 793, 790, 794, 766, 779, 835, 811, 806, 841, 821, 832, 825, 808, 797, 837, 824, 807, 796, 836, 792, 774, 773, 771, 772, 829, 830, 834, 826, 827, 809, 798, 838, 775, 843, 846, 845, 813, 844, 778, 784, 785, 852, 789, 770, 831, 800, 828, 823, 850, 839, 840, 787, 788, 780, 764, 803, 804, 801, 802, 795, 765, 769, 783, 812, 810, 805, 760, 761, 799, 781, 782, 842, 776, 763, 786, 822, 833, 814, 815, 816, 817, 847, 818, 819, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 382, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 383, 284, 285, 286, 384, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 385, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 386, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574, 575, 576, 577, 578, 579, 580, 581, 582, 583, 584, 238]
     LoLGame_summary_data_organized: dict[str, list[Any]] = {LoLGame_summary_header_keys[i]: LoLGame_summary_data[LoLGame_summary_header_keys[i]] for i in LoLGame_summary_statistics_output_order}
     LoLGame_summary_df: pandas.DataFrame = pandas.DataFrame(data = LoLGame_summary_data_organized)
     optimize_bool_display(LoLGame_summary_df)
@@ -6281,7 +6281,7 @@ async def sort_LoLGame_stats_sgp(connection: Connection, sgpSession: SGPSession,
         logPrint("注意：以下%d场对局因不包含主玩家而被移除。\nAttention: The following %d match(es) are removed because they don't contain the main player." %(len(matches_to_remove), len(matches_to_remove)), verbose = verbose)
         logPrint(matches_to_remove, verbose = verbose)
     #数据框列序整理（Dataframe column ordering）
-    LoLGame_stat_statistics_output_order: list[int] = [0, 112, 148, 131, 132, 146, 128, 147, 68, 21, 16, 13, 25, 26, 11, 18, 22, 14, 29, 15, 20, 30, 19, 24, 228, 219, 639, 185, 54, 636, 637, 96, 133, 125, 82, 152, 135, 52, 51, 55, 224, 225, 187, 188, 189, 190, 191, 192, 193, 222, 201, 213, 202, 214, 203, 215, 204, 216, 205, 217, 206, 218, 95, 64, 45, 230, 231, 232, 235, 236, 98, 94, 99, 49, 72, 71, 74, 73, 66, 167, 129, 113, 174, 153, 164, 157, 115, 102, 169, 156, 114, 101, 168, 97, 61, 60, 58, 59, 161, 162, 166, 158, 159, 116, 103, 170, 62, 176, 179, 178, 136, 177, 65, 79, 233, 80, 234, 93, 57, 163, 105, 155, 160, 171, 172, 83, 84, 106, 108, 173, 85, 107, 67, 47, 109, 110, 100, 48, 56, 78, 130, 127, 111, 43, 44, 104, 69, 70, 175, 63, 46, 81, 154, 165, 137, 139, 141, 142, 229, 144, 145, 613, 627, 619, 615, 620, 616, 621, 617, 622, 618, 631, 629, 632, 630, 609, 607, 608, 180, 50, 149, 150, 75, 76, 77, 183, 182, 181, 237, 117, 143, 683, 669, 654, 739, 685, 682, 686, 658, 671, 726, 703, 698, 732, 712, 723, 716, 700, 689, 728, 715, 699, 688, 727, 684, 666, 665, 663, 664, 720, 721, 725, 717, 718, 701, 690, 729, 667, 734, 737, 736, 705, 735, 670, 676, 677, 681, 662, 722, 692, 714, 719, 740, 730, 731, 679, 680, 693, 694, 672, 656, 695, 696, 687, 657, 661, 675, 704, 702, 697, 652, 653, 691, 673, 674, 733, 668, 655, 678, 713, 724, 706, 707, 708, 709, 738, 710, 711, 813, 761, 760, 784, 770, 755, 841, 842, 844, 786, 783, 787, 759, 772, 828, 804, 799, 834, 814, 825, 818, 801, 790, 830, 817, 800, 789, 829, 785, 767, 766, 764, 765, 822, 823, 827, 819, 820, 802, 791, 831, 768, 836, 839, 838, 806, 837, 771, 777, 778, 845, 782, 763, 824, 793, 821, 816, 843, 832, 833, 780, 781, 773, 757, 796, 797, 794, 795, 788, 758, 762, 776, 805, 803, 798, 753, 754, 792, 774, 775, 835, 769, 756, 779, 815, 826, 807, 808, 809, 810, 840, 811, 812, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 382, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 383, 284, 285, 286, 384, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 385, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 386, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574, 575, 576, 577, 238]
+    LoLGame_stat_statistics_output_order: list[int] = [0, 112, 148, 131, 132, 146, 128, 147, 68, 21, 16, 13, 25, 26, 11, 18, 22, 14, 29, 15, 20, 30, 19, 24, 228, 219, 646, 185, 54, 643, 644, 96, 133, 125, 82, 152, 135, 52, 51, 55, 224, 225, 187, 188, 189, 190, 191, 192, 193, 222, 201, 213, 202, 214, 203, 215, 204, 216, 205, 217, 206, 218, 95, 64, 45, 230, 231, 232, 235, 236, 98, 94, 99, 49, 72, 71, 74, 73, 66, 167, 129, 113, 174, 153, 164, 157, 115, 102, 169, 156, 114, 101, 168, 97, 61, 60, 58, 59, 161, 162, 166, 158, 159, 116, 103, 170, 62, 176, 179, 178, 136, 177, 65, 79, 233, 80, 234, 93, 57, 163, 105, 155, 160, 171, 172, 83, 84, 106, 108, 173, 85, 107, 67, 47, 109, 110, 100, 48, 56, 78, 130, 127, 111, 43, 44, 104, 69, 70, 175, 63, 46, 81, 154, 165, 137, 139, 141, 142, 229, 144, 145, 620, 634, 626, 622, 627, 623, 628, 624, 629, 625, 638, 636, 639, 637, 616, 614, 615, 180, 50, 149, 150, 75, 76, 77, 183, 182, 181, 237, 117, 143, 690, 676, 661, 746, 692, 689, 693, 665, 678, 733, 710, 705, 739, 719, 730, 723, 707, 696, 735, 722, 706, 695, 734, 691, 673, 672, 670, 671, 727, 728, 732, 724, 725, 708, 697, 736, 674, 741, 744, 743, 712, 742, 677, 683, 684, 688, 669, 729, 699, 721, 726, 747, 737, 738, 686, 687, 700, 701, 679, 663, 702, 703, 694, 664, 668, 682, 711, 709, 704, 659, 660, 698, 680, 681, 740, 675, 662, 685, 720, 731, 713, 714, 715, 716, 745, 717, 718, 820, 768, 767, 791, 777, 762, 848, 849, 851, 793, 790, 794, 766, 779, 835, 811, 806, 841, 821, 832, 825, 808, 797, 837, 824, 807, 796, 836, 792, 774, 773, 771, 772, 829, 830, 834, 826, 827, 809, 798, 838, 775, 843, 846, 845, 813, 844, 778, 784, 785, 852, 789, 770, 831, 800, 828, 823, 850, 839, 840, 787, 788, 780, 764, 803, 804, 801, 802, 795, 765, 769, 783, 812, 810, 805, 760, 761, 799, 781, 782, 842, 776, 763, 786, 822, 833, 814, 815, 816, 817, 847, 818, 819, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 382, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 383, 284, 285, 286, 384, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 385, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 386, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574, 575, 576, 577, 578, 579, 580, 581, 582, 583, 584, 238]
     LoLGame_stat_data_organized: dict[str, list[Any]] = {LoLGame_summary_header_keys[i]: LoLGame_stat_data[LoLGame_summary_header_keys[i]] for i in LoLGame_stat_statistics_output_order}
     LoLGame_stat_df: pandas.DataFrame = pandas.DataFrame(data = LoLGame_stat_data_organized)
     logPrint("正在优化逻辑值显示……\nOptimizing the display of boolean values ...", verbose = verbose)
