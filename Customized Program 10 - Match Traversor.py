@@ -1,6 +1,6 @@
 from lcu_driver import Connector
 from lcu_driver.connection import Connection
-import argparse, datetime, json, os, random, time
+import argparse, datetime, json, os, random, re, time
 from typing import Any, Callable, Iterable, Optional
 from typing_extensions import Literal
 from src.utils.logger import LogManager
@@ -46,7 +46,7 @@ args: argparse.Namespace = parser.parse_args()
 # 作者（Author）：          WordlessMeteor
 # 主页（Home page）：       https://github.com/WordlessMeteor/LoL-DIY-Programs/
 # 鸣谢（Acknowledgement）： XHXIAIEIN
-# 更新（Last update）：     2026/10/21
+# 更新（Last update）：     2026/12/16
 #=============================================================================
 
 #-----------------------------------------------------------------------------
@@ -274,7 +274,9 @@ async def index_traverse_match(connection: Connection, start_matchId: Optional[i
     json_folder: str = os.path.join(set_platform_folder(region, platformId), "1. MatchIDs").replace("\\", "/")
     os.makedirs(json_folder, exist_ok = True)
     sample_matches: list[set[int]] = [set() for _ in range(len(sample_funcs) + 1)] #和对局记录遍历函数中的样本对局列表相同，这个列表的第一个元素表示有效的对局序号（Same as in `history_traverse_match` function, the first element of this list represents the set of valid matchIds）
-    saved_matchIds: set[int] = set(map(lambda x: int(x.split("-")[-1].split()[0]), [_ for _ in os.listdir(json_folder) if _.startswith("Match Information " if product == "" else f"Match Information ({product}) - ") and "SGP" in _]))
+    sMatchInfo: str = r"Match Summary \((?P<product>LoL|TFT)\) - (?P<platformId>\w+)-(?P<matchId>\d+)(?: \(SGP-v(?P<sgp_version>\d)\))\.json"
+    pMatchInfo: re.Pattern[str] = re.compile(sMatchInfo)
+    saved_matchIds: set[int] = set(int(matchObj.group("matchId")) for _ in os.listdir(json_folder) if (matchObj := pMatchInfo.fullmatch(_)))
     downloaded_matches: set[int] = set(map(lambda x: int(os.path.splitext(os.path.basename(x))[0].split("-")[1]), [_ for _ in os.listdir(replay_folder) if _.startswith(f"{platformId}-") and os.path.splitext(_)[1] == ".rofl"]))
     #遍历对局序号（Traverse matchIds）
     gameCount: int = end_matchId - start_matchId + 1
@@ -306,7 +308,7 @@ async def index_traverse_match(connection: Connection, start_matchId: Optional[i
                 #下面将json文件保存到对局文件夹中。强烈建议不要在使用v3接口时执行此操作。（The following code save the json files into the match folder. It's strongly recommended that users not perform this operation when the v3 endpoint is used）
                 if save_json and not matchId in saved_matchIds:
                     match_product: str = "TFT" if game_summary["mapId"] == 22 else "LoL"
-                    json1name: str = f"Match Information ({match_product}) - {platformId}-{matchId} (SGP-v3).json"
+                    json1name: str = f"Match Summary ({match_product}) - {platformId}-{matchId} (SGP-v3).json"
                     with open(os.path.join(json_folder, json1name), "w", encoding = "utf-8") as fp:
                         json.dump(game_summary, fp, indent = 4, ensure_ascii = False)
                     if match_product == "LoL" and not skip_timeline:
@@ -469,7 +471,9 @@ async def history_traverse_match(connection: Connection, start_puuid: str, produ
     puuids_searched: set[str] = set()
     traversed_player_count: int = 0 #记录遍历过的玩家数量（Record the number of players traversed）
     sample_matches: list[set[int]] = [set() for _ in range(len(sample_funcs) + 1)] #大数据结构，存储各种样本对局序号。第一个元素存储已经遍历过的去重对局序号，同时作为递增样本数量的重要依据。剩余元素顺序和样本函数列表的顺序保持一致（A big data structure which stores all kinds of sample matchIds. The first element stores unique traversed matchIds and act as an important basis of incrementing sample sizes. The order of the rest of elements is consistent with that of `sample_funcs`）
-    saved_matchIds: set[int] = set(map(lambda x: int(x.split("-")[-1].split()[0]), [_ for _ in os.listdir(json_folder) if _.startswith(f"Match Information ({product}) - ") and "SGP" in _]))
+    sMatchInfo: str = r"Match Summary \((?P<product>LoL|TFT)\) - (?P<platformId>\w+)-(?P<matchId>\d+)(?: \(SGP-v(?P<sgp_version>\d)\))\.json"
+    pMatchInfo: re.Pattern[str] = re.compile(sMatchInfo)
+    saved_matchIds: set[int] = set(int(matchObj.group("matchId")) for _ in os.listdir(json_folder) if (matchObj := pMatchInfo.fullmatch(_)))
     downloaded_matches: set[int] = set(map(lambda x: int(os.path.splitext(os.path.basename(x))[0].split("-")[1]), [_ for _ in os.listdir(replay_folder) if _.startswith(f"{platformId}-") and os.path.splitext(_)[1] == ".rofl"]))
     #遍历对局序号（Traverse matchIds）
     while len(puuids_to_search) > 0:
@@ -522,7 +526,7 @@ async def history_traverse_match(connection: Connection, start_puuid: str, produ
                     #下面将json文件保存到日志文件夹中（The following code save the json files into the log folder）
                     if save_json and not matchId in saved_matchIds:
                         match_product: str = game_summary["metadata"]["product"]
-                        json1name: str = f"Match Information ({match_product}) - {platformId}-{matchId} (SGP-v1).json"
+                        json1name: str = f"Match Summary ({match_product}) - {platformId}-{matchId} (SGP-v1).json"
                         with open(os.path.join(json_folder, json1name), "w", encoding = "utf-8") as fp:
                             json.dump(game_summary, fp, indent = 4, ensure_ascii = False)
                         json2name: str = f"Match Timeline ({match_product}) - {platformId}-{matchId} (SGP-v1).json"
