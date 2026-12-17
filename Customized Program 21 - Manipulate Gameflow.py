@@ -35,7 +35,7 @@ args: argparse.Namespace = parser.parse_args()
 # 作者（Author）：          WordlessMeteor
 # 主页（Home page）：       https://github.com/WordlessMeteor/LoL-DIY-Programs/
 # 鸣谢（Acknowledgement）： XHXIAIEIN & AwesomeABC
-# 更新（Last update）：     2026/11/20
+# 更新（Last update）：     2026/12/17
 #=============================================================================
 
 #-----------------------------------------------------------------------------
@@ -3923,7 +3923,13 @@ async def configure_quickplay_slot(connection: Connection) -> None:
                         logPrint("您的输入有误！请重新输入。\nERROR input! Please try again.")
             elif step == 3:
                 logPrint("第三步：请选择召唤师技能。\nStep 3: Please select the summoner spells.")
-                available_spells: list[int] = available_spell_dict[lobby_information["gameConfig"]["gameMode"]]
+                gameMode: str = lobby_information["gameConfig"]["gameMode"]
+                if gameMode in available_spell_dict:
+                    available_spells: list[int] = available_spell_dict[gameMode]
+                else:
+                    if slotId == 1: #只在设置第一个召唤师技能时输出一次警告（Only print the warning once when setting the first summoner spell）
+                        logPrint("警告：未从召唤师技能数据资源中找到该模式。将使用召唤师峡谷经典模式的可用召唤师技能列表。您仍然可以传入任意召唤师技能，只要该游戏模式允许。\nWarning: The current mode isn't found in summoner spell data resource. The available summoner spell list of Summoner's Rift Classic mode will be used instead. You can still submit any summoner spell, as long as this mode supports.\n当前模式（Current mode）： %s" %(gameMode))
+                    available_spells = available_spell_dict["CLASSIC"]
                 for spellId in sorted(available_spells):
                     spell = spells[spellId]
                     logPrint("%d\t%s" %(spellId, spell["name"]))
