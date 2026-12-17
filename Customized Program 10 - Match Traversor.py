@@ -19,6 +19,7 @@ parser.add_argument("-m", "--mode", help = "指定脚本运行模式。\nSpecify
 parser.add_argument("-tm", "--traverse-mode", help = "指定遍历对局的模式。\nSpecify the mode of traversing matches.", action = "store", type = str, choices = ["index", "history"], default = "index")
 parser.add_argument("-b", "--begin", help = "指定对局序号范围的下标。\nSpecify the lower limit of matchId range.", action = "store", type = int, default = 0)
 parser.add_argument("-e", "--end", help = "指定对局序号范围的上标。\nSpecify the upper limit of matchId range.", action = "store", type = int, default = 0)
+parser.add_argument("-dl", "--diff-limit", help = "允许的对局序号上下限差异最大值。\nThe allowed maximum difference between the upper and lower matchId limits.\n仅适用于查找模式。\nOnly applies to search mode.", action = "store", type = int, default = int(1e9))
 parser.add_argument("-sn", "--summoner-name", help = "指定用于按对局记录遍历模式的起始召唤师名称。\nSpecify the starting summoner name used in history traversal mode.", action = "store", type = str, default = "")
 parser.add_argument("-f", "--func", help = "指定用于遍历模式的判断条件函数或者用于查找模式的阈值函数。\nSpecify the condition judgment function used in traversal mode or the threshold function used in search mode.", action = "store", type = str, default = "")
 parser.add_argument("-sf", "--sample-funcs", help = "指定用于对局记录遍历模式的样本函数。\nSpecify the sample functions used in history traversal mode.", action = "append", type = str)
@@ -79,6 +80,7 @@ SYMBOLS: dict[str, dict[str, str]] = {
     }
 }
 SYMBOL_MEANING: str = "各符号含义如下：\n" + "\n".join(list(map(lambda x: "- (%s): %s" %(x[0], x[1]["zh_CN"]), list(SYMBOLS.items())))) + "\nAll symbol meanings are as follows:\n" + "\n".join(list(map(lambda x: "- (%s): %s" %(x[0], x[1]["en_US"]), list(SYMBOLS.items())))) + "\n"
+MATCHID_RANGE_SIZE_LIMIT: int = args.diff_limit
 connector: Connector = Connector()
 
 #-----------------------------------------------------------------------------
@@ -612,6 +614,9 @@ async def binary_search_match(connection: Connection, start_matchId: Optional[in
     #参数预处理（Parameter preprocess）
     start_matchId, end_matchId = specify_matchId_limit(start_matchId, end_matchId)
     if start_matchId == -1 and end_matchId == -1:
+        return -1
+    if end_matchId - start_matchId > MATCHID_RANGE_SIZE_LIMIT: #基于`set(range(`函数的内存保护（Memory protection based on `set(range(` function）
+        print("对局上下限差异过大。请在执行二分查找之前先尽可能缩小范围。\nMatchId range too large. Please narrow down the range as much as possible before the binary search.")
         return -1
     if func_str == "":
         print("请指定一个条件函数。\nPlease specify a condition function.")
@@ -1410,6 +1415,9 @@ async def binary_search_main(connection: Connection) -> None: #类二分搜索�
             print("第一步：请指定对局范围。\nStep 1: Please specify the matchId range.")
             start_matchId, end_matchId = specify_matchId_limit()
             if start_matchId == -1 and end_matchId == -1:
+                step -= 2
+            if end_matchId - start_matchId > MATCHID_RANGE_SIZE_LIMIT:
+                print("对局上下限差异过大。请在执行二分查找之前先尽可能缩小范围。\nMatchId range too large. Please narrow down the range as much as possible before the binary search.")
                 step -= 2
         elif step == 2:
             if not threshold_function_definition_hint_printed:
