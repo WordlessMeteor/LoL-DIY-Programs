@@ -626,6 +626,9 @@ async def get_game_summary_sgp(connection: Connection, sgpSession: SGPSession, m
                 else:
                     status = 200
                     checkTFT = False
+                    if endpoint_version == 3:
+                        game_summary_json = game_summary
+                        game_summary = {"metadata": {"product": "lol", "tags": [], "participants": [participant["puuid"] for participant in game_summary_json["participants"] if participant["puuid"] != "00000000-0000-0000-0000-000000000000"], "timestamp": str(game_summary_json["gameEndTimestamp"]), "private": True, "data_version": "-1", "info_type": "summary", "match_id": match_id}, "json": game_summary_json}
                     break
     #检查云顶之弈对局（Check TFT match）
     if not skipTFT and checkTFT:
@@ -670,6 +673,9 @@ async def get_game_summary_sgp(connection: Connection, sgpSession: SGPSession, m
                             logPrint("访问频繁。尝试重新获取数据……\nConnection retries limit exceeded! Trying to recapture the match data ...", verbose = verbose)
                 else:
                     status = 200
+                    if endpoint_version == 3:
+                        game_summary_json = game_summary
+                        game_summary = {"metadata": {"product": "tft", "tags": [], "participants": [participant["puuid"] for participant in game_summary_json["participants"] if participant["puuid"] != "00000000-0000-0000-0000-000000000000"], "timestamp": str(game_summary_json["game_datetime"]), "private": True, "data_version": "-1", "info_type": "summary", "match_id": match_id}, "json": game_summary_json}
                     break
     return (status, game_summary)
 
@@ -761,6 +767,9 @@ async def get_game_timeline_sgp(connection: Connection, sgpSession: SGPSession, 
                             logPrint("访问频繁。尝试重新获取数据……\nConnection retries limit exceeded! Trying to recapture the match data ...", verbose = verbose)
                 else:
                     status = 200
+                    if endpoint_version == 3:
+                        game_timeline_json = game_timeline
+                        game_timeline = {"metadata": {"product": "lol", "tags": [], "participants": [participant["puuid"] for participant in game_timeline_json["participants"] if participant["puuid"] != "00000000-0000-0000-0000-000000000000"], "timestamp": "0", "private": True, "data_version": "-1", "info_type": "details", "match_id": match_id}, "json": game_timeline_json}
                     break
     #检查云顶之弈对局（Check TFT match）
     if checkTFT:
@@ -804,6 +813,9 @@ async def get_game_timeline_sgp(connection: Connection, sgpSession: SGPSession, 
                             logPrint("访问频繁。尝试重新获取数据……\nConnection retries limit exceeded! Trying to recapture the match data ...", verbose = verbose)
                 else:
                     status = 200
+                    if endpoint_version == 3:
+                        game_timeline_json = game_timeline
+                        game_timeline = {"metadata": {"product": "tft", "tags": [], "participants": [participant["puuid"] for participant in game_timeline_json["participants"] if participant["puuid"] != "00000000-0000-0000-0000-000000000000"], "timestamp": "0", "private": True, "data_version": "-1", "info_type": "details", "match_id": match_id}, "json": game_timeline_json}
                     break
     return (status, game_timeline)
 

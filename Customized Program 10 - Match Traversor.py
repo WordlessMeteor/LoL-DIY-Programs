@@ -46,7 +46,7 @@ args: argparse.Namespace = parser.parse_args()
 # 作者（Author）：          WordlessMeteor
 # 主页（Home page）：       https://github.com/WordlessMeteor/LoL-DIY-Programs/
 # 鸣谢（Acknowledgement）： XHXIAIEIN
-# 更新（Last update）：     2026/12/16
+# 更新（Last update）：     2026/12/18
 #=============================================================================
 
 #-----------------------------------------------------------------------------
@@ -197,7 +197,7 @@ async def index_traverse_match(connection: Connection, start_matchId: Optional[i
             return -1
         else:
             try:
-                tmp = func(TEST_GAME_SUMMARY["json"]) #校验函数是否能如期运行（Check whether the function can run as expected）
+                tmp = func(TEST_GAME_SUMMARY) #校验函数是否能如期运行（Check whether the function can run as expected）
             except:
                 print("判断条件函数运行出错！\nAn error occurred when testing the condition judgment function!")
                 return -1
@@ -218,7 +218,7 @@ async def index_traverse_match(connection: Connection, start_matchId: Optional[i
             return -1
         else:
             try:
-                tmp = sample_func(TEST_GAME_SUMMARY["json"])
+                tmp = sample_func(TEST_GAME_SUMMARY)
             except:
                 print("样本函数运行出错！\nAn error occurred when testing the sample function!")
                 return -1
@@ -307,7 +307,7 @@ async def index_traverse_match(connection: Connection, start_matchId: Optional[i
                 logPrint(f"(√) [{currentProcess}/{gameCount}][{process_ratio_hint}] {matchId}", print_time = True)
                 #下面将json文件保存到对局文件夹中。强烈建议不要在使用v3接口时执行此操作。（The following code save the json files into the match folder. It's strongly recommended that users not perform this operation when the v3 endpoint is used）
                 if save_json and not matchId in saved_matchIds:
-                    match_product: str = "TFT" if game_summary["mapId"] == 22 else "LoL"
+                    match_product: str = "TFT" if game_summary["json"]["mapId"] == 22 else "LoL"
                     json1name: str = f"Match Summary ({match_product}) - {platformId}-{matchId} (SGP-v3).json"
                     with open(os.path.join(json_folder, json1name), "w", encoding = "utf-8") as fp:
                         json.dump(game_summary, fp, indent = 4, ensure_ascii = False)
@@ -624,7 +624,7 @@ async def binary_search_match(connection: Connection, start_matchId: Optional[in
             return -1
         else:
             try:
-                tmp = func(TEST_GAME_SUMMARY["json"]) #校验函数是否能如期运行（Check whether the function can run as expected）
+                tmp = func(TEST_GAME_SUMMARY) #校验函数是否能如期运行（Check whether the function can run as expected）
             except:
                 print("阈值函数运行出错！\nAn error occurred when testing the threshold function!")
                 return -1
@@ -830,12 +830,12 @@ def isValidSummary(game_summary: dict[str, Any]) -> bool:
     
     :param game_summary: 对局概要信息。通过以下SGP接口得到：<br>Match summary information, obtained through the following SGP endpoint:
 
-        - `GET /match-history-query/v3/product/{product}/matchId/{match_id}/infoType/summary`
+        - `GET /match-history-query/v1/products/{product}/{match_id}/SUMMARY`
     :type game_summary: dict[str, Any]
     :return: 对局有效性。<br>Match validity.
     :rtype: bool
     '''
-    return bool(game_summary) and "endOfGameResult" in game_summary and game_summary["endOfGameResult"] != "Abort_Unexpected" and "gameId" in game_summary and game_summary["gameId"] != 0
+    return bool(game_summary.get("json")) and "endOfGameResult" in game_summary["json"] and game_summary["json"]["endOfGameResult"] != "Abort_Unexpected" and "gameId" in game_summary["json"] and game_summary["json"]["gameId"] != 0
 
 def isKiwiMatch(game_summary: dict[str, Any]) -> bool:
     '''
@@ -843,12 +843,12 @@ def isKiwiMatch(game_summary: dict[str, Any]) -> bool:
 
     :param game_summary: 对局概要信息。通过以下SGP接口得到：<br>Match summary information, obtained through the following SGP endpoint:
 
-        - `GET /match-history-query/v3/product/{product}/matchId/{match_id}/infoType/summary`
+        - `GET /match-history-query/v1/products/{product}/{match_id}/SUMMARY`
     :type game_summary: dict[str, Any]
     :return: 该对局是否是海克斯大乱斗。<br>Whether the match is an ARAM: Mayhem game.
     :rtype: bool
     '''
-    return "gameMode" in game_summary and game_summary["gameMode"] == "KIWI"
+    return "json" in game_summary and "gameMode" in game_summary["json"] and game_summary["json"]["gameMode"] == "KIWI"
 
 def isKiwiPentaMatch(game_summary: dict[str, Any]) -> bool:
     '''
@@ -856,12 +856,12 @@ def isKiwiPentaMatch(game_summary: dict[str, Any]) -> bool:
 
     :param game_summary: 对局概要信息。通过以下SGP接口得到：<br>Match summary information, obtained through the following SGP endpoint:
 
-        - `GET /match-history-query/v3/product/{product}/matchId/{match_id}/infoType/summary`
+        - `GET /match-history-query/v1/products/{product}/{match_id}/SUMMARY`
     :type game_summary: dict[str, Any]
     :return: 该对局是否是出现五杀的海克斯大乱斗。<br>Whether the match is an ARAM: Mayhem game with at least a penta kill.
     :rtype: bool
     '''
-    return bool(game_summary) and game_summary["queueId"] == 2400 and any(map(lambda participant: bool(participant["pentaKills"]), game_summary["participants"]))
+    return bool(game_summary.get("json")) and game_summary["json"]["queueId"] == 2400 and any(map(lambda participant: bool(participant["pentaKills"]), game_summary["json"]["participants"]))
 
 def containAugment(game_summary: dict[str, Any], augmentId: list[list[int]] | list[int] | int, mode: Literal["CHERRY", "KIWI"] = "CHERRY", championId: int = 0, gameVersion_lower: str = "", gameVersion_upper: str = "", gameCreationDate_lower: str = "", gameCreationDate_upper: str = "") -> bool:
     '''
@@ -869,7 +869,7 @@ def containAugment(game_summary: dict[str, Any], augmentId: list[list[int]] | li
     
     :param game_summary: 对局概要信息。通过以下SGP接口得到：<br>Match summary information, obtained through the following SGP endpoint:
     
-        - `GET /match-history-query/v3/product/{product}/matchId/{match_id}/infoType/summary`
+        - `GET /match-history-query/v1/products/{product}/{match_id}/SUMMARY`
     :type game_summary: dict[str, Any]
     :param augmentId: 强化符文序号方案。<br>Augment id.
     
@@ -919,13 +919,13 @@ def containAugment(game_summary: dict[str, Any], augmentId: list[list[int]] | li
         augmentSchemes = augmentId
     else:
         raise TypeError('Invalid type of parameter "augmentId".')
-    return bool(game_summary) and \
-        game_summary["gameMode"] == mode and \
-        (gameVersion_lower == "" and gameVersion_upper == "" or Patch(game_summary["gameVersion"]) >= Patch(gameVersion_lower) and Patch(game_summary["gameVersion"]) <= Patch(gameVersion_upper)) and \
+    return bool(game_summary.get("json")) and \
+        game_summary["json"]["gameMode"] == mode and \
+        (gameVersion_lower == "" and gameVersion_upper == "" or Patch(game_summary["json"]["gameVersion"]) >= Patch(gameVersion_lower) and Patch(game_summary["json"]["gameVersion"]) <= Patch(gameVersion_upper)) and \
         (gameCreationDate_lower == "" and gameCreationDate_upper == "" or gameCreation_compare(game_summary, gameCreationDate_lower) and not gameCreation_compare(game_summary, gameCreationDate_upper)) and \
-        any(map(lambda participant: (championId == 0 or participant["championId"] == championId) and any(set(scheme) <= set(participant.get(f"playerAugment{i}", 0) for i in range(1, 7)) for scheme in augmentSchemes), game_summary["participants"]))
+        any(map(lambda participant: (championId == 0 or participant["championId"] == championId) and any(set(scheme) <= set(participant.get(f"playerAugment{i}", 0) for i in range(1, 7)) for scheme in augmentSchemes), game_summary["json"]["participants"]))
 
-filter_function_example: str = '''isValidSummary(game_summary) #判断对局有效性（Judge match validity）\nisKiwiMatch(game_summary) ⇔ "gameMode" in game_summary and game_summary["gameMode"] == "KIWI" #判断对局是否是海克斯大乱斗（Judge whethe a match is ARAM: Mayhem）\nisKiwiPentaMatch(game_summary) ⇔ bool(game_summary) and game_summary["queueId"] == 2400 and any(map(lambda participant: bool(participant["pentaKills"]), game_summary["participants"])) #判断对局是否是海克斯大乱斗五杀局（Judge whether a match is an ARAM: Mayhem game with at least a penta kill）\ncontainAugment(game_summary, 1324, mode = "CHERRY", championId = 200, gameVersion_lower = "16.16", gameVersion_upper = "16.17", gameCreationDate_lower = "2026-08-23 00:00:00", gameCreationDate_upper = "2026-08-24 00:00:00") ⇔ bool(game_summary) and game_summary["gameMode"] = "CHERRY" and Patch(game_summary["gameVersion"]) >= Patch("16.16") and Patch(game_summary["gameVersion"]) < Patch("16.17") and gameCreation_compare(game_summary, "2026-08-23 00:00:00") and not gameCreation_compare(game_summary, "2026-08-24 00:00:00") and any(map(lambda participant: participant["championId"] == 200 and 1324 in [participant.get(f"playerAugment{i}", 0) for i in range(1, 7)], game_summary["participants"])) #判断26.16版本有没有一场斗魂竞技场对局是虚空女皇 卑尔维斯拿到【蛋白粉奶昔】的（Judge whether there's a game that Bel'Veth picked Protein Shake in Patch 26.16）'''
+filter_function_example: str = '''isValidSummary(game_summary) #判断对局有效性（Judge match validity）\nisKiwiMatch(game_summary) ⇔ "json" in game_summary and "gameMode" in game_summary["json"] and game_summary["json"]["gameMode"] == "KIWI" #判断对局是否是海克斯大乱斗（Judge whethe a match is ARAM: Mayhem）\nisKiwiPentaMatch(game_summary) ⇔ bool(game_summary.get("json")) and game_summary["json"]["queueId"] == 2400 and any(map(lambda participant: bool(participant["pentaKills"]), game_summary["json"]["participants"])) #判断对局是否是海克斯大乱斗五杀局（Judge whether a match is an ARAM: Mayhem game with at least a penta kill）\ncontainAugment(game_summary, 1324, mode = "CHERRY", championId = 200, gameVersion_lower = "16.16", gameVersion_upper = "16.17", gameCreationDate_lower = "2026-08-23 00:00:00", gameCreationDate_upper = "2026-08-24 00:00:00") ⇔ bool(game_summary.get("json")) and game_summary["json"]["gameMode"] = "CHERRY" and Patch(game_summary["json"]["gameVersion"]) >= Patch("16.16") and Patch(game_summary["json"]["gameVersion"]) < Patch("16.17") and gameCreation_compare(game_summary, "2026-08-23 00:00:00") and not gameCreation_compare(game_summary, "2026-08-24 00:00:00") and any(map(lambda participant: participant["championId"] == 200 and 1324 in [participant.get(f"playerAugment{i}", 0) for i in range(1, 7)], game_summary["json"]["participants"])) #判断26.16版本有没有一场斗魂竞技场对局是虚空女皇 卑尔维斯拿到【蛋白粉奶昔】的（Judge whether there's a game that Bel'Veth picked Protein Shake in Patch 26.16）'''
 
 #在这里自定义用于二分查找对局函数的阈值函数模板（Define the custom threshold function templates for `binary_search_match` function hereafter）
 ##调试（Debug）
@@ -935,14 +935,14 @@ def gameId_compare(game_summary: dict[str, Any], gameId: int) -> bool:
 
     :param game_summary: 对局概要信息。通过以下SGP接口得到：<br>Match summary information, obtained through the following SGP endpoint:
 
-        - `GET /match-history-query/v3/product/{product}/matchId/{match_id}/infoType/summary`
+        - `GET /match-history-query/v1/products/{product}/{match_id}/SUMMARY`
     :type game_summary: dict[str, Any]
     :param gameId: 指定的对局序号。<br>The specified matchId.
     :type gameId: int
     :return: 该对局的对局序号是否大于等于指定的对局序号。<br>Whether the matchId of the match is greater than or equal to the specified matchId.
     :rtype: bool
     '''
-    return game_summary["gameId"] >= gameId
+    return game_summary["json"]["gameId"] >= gameId
 
 ##示例（Examples）
 def first_match_after_mainteinance(game_summary: dict[str, Any], patch: str) -> bool:
@@ -951,14 +951,14 @@ def first_match_after_mainteinance(game_summary: dict[str, Any], patch: str) -> 
 
     :param game_summary: 对局概要信息。通过以下SGP接口得到：<br>Match summary information, obtained through the following SGP endpoint:
 
-        - `GET /match-history-query/v3/product/{product}/matchId/{match_id}/infoType/summary`
+        - `GET /match-history-query/v1/products/{product}/{match_id}/SUMMARY`
     :type game_summary: dict[str, Any]
     :param patch: 版本号，形如“13.11”。<br>Patch number, in the form of "13.11".
     :type patch: str
     :return: 该对局是否是某个版本的第一场对局。<br>Whether the match is the first one of a patch.
     :rtype: bool
     '''
-    return game_summary.get("endOfGameResult", "") != "Abort_Unexpected" and Patch(game_summary["gameVersion"]) >= Patch(patch)
+    return game_summary["json"].get("endOfGameResult", "") != "Abort_Unexpected" and Patch(game_summary["json"]["gameVersion"]) >= Patch(patch)
 
 def gameCreation_compare(game_summary: dict[str, Any], time_str: str) -> bool:
     '''
@@ -966,33 +966,26 @@ def gameCreation_compare(game_summary: dict[str, Any], time_str: str) -> bool:
 
     :param game_summary: 对局概要信息。通过以下SGP接口得到：<br>Match summary information, obtained through the following SGP endpoint:
 
-        - `GET /match-history-query/v3/product/{product}/matchId/{match_id}/infoType/summary`
+        - `GET /match-history-query/v1/products/{product}/{match_id}/SUMMARY`
     :type game_summary: dict[str, Any]
     :param time_str: 当前时区的指定时间，形如“1970-01-01 08:00:00”。<br>The specified time in the current time zone, in the form of "1970-01-01 08:00:00".
     :type time_str: str
     :return: 该对局的创建时间（“gameCreation”键的值）是否在指定时间及之后。<br>Whether the creation time of the match (the value of the "gameCreation" key) is or after the specified time.
     :rtype: bool
     '''
-    return game_summary["gameCreation"] >= int(datetime.datetime.strptime(time_str, "%Y-%m-%d %H:%M:%S").timestamp() * 1000)
+    return game_summary["json"]["gameCreation"] >= int(datetime.datetime.strptime(time_str, "%Y-%m-%d %H:%M:%S").timestamp() * 1000)
 
-threshold_function_example: str = 'isValidSummary(game_summary) #判断对局有效性（Judge match validity）\ngameId_compare(game_summary, 8502294282) ⇔ game_summary["gameId"] >= 8502294282 #获取对局序号在8502294282之后的下一场可用对局（Get the next available match after Match 8502294282）\nfirst_match_after_mainteinance(game_summary, "16.5") ⇔ game_summary.get("endOfGameResult", "") != "Abort_Unexpected" and Patch(game_summary["gameVersion"]) >= Patch("16.5") #查找当前大区在26.05版本的第一场对局（Check the first match in Patch 26.05 on the current server）\ngameCreation_compare(game_summary, "1970-01-01 08:00:00") ⇔ game_summary["gameCreation"] >= int(datetime.datetime.strptime("1970-01-01 08:00:00", "%Y-%m-%d %H:%M:%S").timestamp() * 1000) #查找创建时间在当前时区的指定时间之后的对局（Check matches created after a specified time of the current time zone）'
+threshold_function_example: str = 'isValidSummary(game_summary) #判断对局有效性（Judge match validity）\ngameId_compare(game_summary, 8502294282) ⇔ game_summary["json"]["gameId"] >= 8502294282 #获取对局序号在8502294282之后的下一场可用对局（Get the next available match after Match 8502294282）\nfirst_match_after_mainteinance(game_summary, "16.5") ⇔ game_summary["json"].get("endOfGameResult", "") != "Abort_Unexpected" and Patch(game_summary["json"]["gameVersion"]) >= Patch("16.5") #查找当前大区在26.05版本的第一场对局（Check the first match in Patch 26.05 on the current server）\ngameCreation_compare(game_summary, "1970-01-01 08:00:00") ⇔ game_summary["json"]["gameCreation"] >= int(datetime.datetime.strptime("1970-01-01 08:00:00", "%Y-%m-%d %H:%M:%S").timestamp() * 1000) #查找创建时间在当前时区的指定时间之后的对局（Check matches created after a specified time of the current time zone）'
 
-def define_function(endpoint_version: int = 3) -> tuple[str, Optional[Callable[[dict[str, Any]], bool]]]:
+def define_function() -> tuple[str, Optional[Callable[[dict[str, Any]], bool]]]:
     '''
     定义判断条件函数或者阈值函数。<br>Define a condition judgment functin or threshold function.
     
-    :param endpoint_version: 对局记录接口版本。默认使用v3。<br>Match history query endpoint version. v3 is used by default.
-    
-        使用v3接口获取到的对局概要和时间轴相当于对使用v1接口获取到的对局概要和时间轴取“json”键的值。<br>Match summary and timeline obtained from v3 endpoint is equivalent to the value of the "json" key of match summary and timeline obtained from v1 endpoint.
-    :type endpoint_version: int
     :return: 函数主体字符串和函数接口。<br>Function body string and the function.
     
         函数主体字符串用于输出到日志中。<br>Function body string exists here to be exported into the log file.
     :rtype: tuple[str, Optional[Callable[[dict[str, Any]], bool]]]
     '''
-    #参数预处理（Parameter preprocessing）
-    if endpoint_version != 1:
-        endpoint_version = 3
     use_default_cli_value: bool = args.cli
     while True:
         if args.func == "" and not use_default_cli_value:
@@ -1014,7 +1007,7 @@ def define_function(endpoint_version: int = 3) -> tuple[str, Optional[Callable[[
                 print("您的输入有误！请重新输入。\nERROR input! Please try again.")
             else:
                 try:
-                    tmp = func(TEST_GAME_SUMMARY["json"] if endpoint_version == 3 else TEST_GAME_SUMMARY) #校验函数是否能如期运行（Check whether the function can run as expected）
+                    tmp = func(TEST_GAME_SUMMARY) #校验函数是否能如期运行（Check whether the function can run as expected）
                 except Exception as e:
                     print(str(e))
                     print("函数运行出错！请重新输入。\nAn error occurred when testing the function! Please try again.")
@@ -1025,7 +1018,7 @@ def define_function(endpoint_version: int = 3) -> tuple[str, Optional[Callable[[
                         print("您输入的函数返回的不是逻辑值！请重新输入。\nYour function doesn't return a boolean value! Please try again.")
     return (func_str, func)
 
-def define_sample_function(func_str: str = "", endpoint_version: int = 3) -> tuple[str, Optional[Callable[[dict[str, Any]], bool]]]:
+def define_sample_function(func_str: str = "") -> tuple[str, Optional[Callable[[dict[str, Any]], bool]]]:
     '''
     定义一个样本函数。<br>Define a sample function.
     
@@ -1033,18 +1026,11 @@ def define_sample_function(func_str: str = "", endpoint_version: int = 3) -> tup
     
     :param func_str: 显式传入的样本函数主体字符串。如果未指定，则在函数内要求用户输入。<br>An explicitly passed sample function body string. If it's not specified, this function will ask the user to input a function.
     :type func_str: str
-    :param endpoint_version: 对局记录接口版本。默认使用v3。<br>Match history query endpoint version. v3 is used by default.
-    
-        使用v3接口获取到的对局概要和时间轴相当于对使用v1接口获取到的对局概要和时间轴取“json”键的值。<br>Match summary and timeline obtained from v3 endpoint is equivalent to the value of the "json" key of match summary and timeline obtained from v1 endpoint.
-    :type endpoint_version: int
     :return: 函数主体字符串和函数接口。<br>Function body string and function.
     
         函数主体字符串用于输出到日志中。<br>Function body string exists here to be exported into the log file.
     :rtype: tuple[str, Optional[Callable[[dict[str, Any]], bool]]]
     '''
-    #参数预处理（Parameter preprocessing）
-    if endpoint_version != 1:
-        endpoint_version = 3
     while True:
         if func_str == "":
             func_str = input("f(game_summary): ")
@@ -1062,7 +1048,7 @@ def define_sample_function(func_str: str = "", endpoint_version: int = 3) -> tup
                 print("您的输入有误！请重新输入。\nERROR input! Please try again.")
             else:
                 try:
-                    tmp = func(TEST_GAME_SUMMARY["json"] if endpoint_version == 3 else TEST_GAME_SUMMARY) #校验函数是否能如期运行（Check whether the function can run as expected）
+                    tmp = func(TEST_GAME_SUMMARY) #校验函数是否能如期运行（Check whether the function can run as expected）
                 except Exception as e:
                     print(str(e))
                     print("函数运行出错！请重新输入。\nAn error occurred when testing the function! Please try again.")
@@ -1098,7 +1084,7 @@ async def index_traversal_main(connection: Connection) -> None: #按序遍历对
                 step -= 2
         elif step == 2:
             print(f'第二步：请输入一个筛选对局的函数。该函数应当返回逻辑值。\nStep 2: Please input a function to filter matches. This function should return a boolean value.\n示例（Example）：\n{filter_function_example}\n输入空字符串以放弃筛选，转而保留所有对局的信息。\nSumbit an empty string to give up filtering and save all matches instead.')
-            func_str, func = define_function(endpoint_version = 3)
+            func_str, func = define_function()
         elif step == 3:
             print("第三步：请选择一个产品。\nStep 3: Please select a product.\n0\t返回第一步（Return to the first step）\n1\t英雄联盟（LoL）\n2\t云顶之弈（TFT）\n%s3\t全部（Both）" %("☆" if func == None else "!"))
             while True:
@@ -1190,7 +1176,7 @@ async def index_traversal_main(connection: Connection) -> None: #按序遍历对
             print('第七步：请选择要统计数量的样本。输入一些样本函数，这些函数返回逻辑值。\nStep 7: Please select samples to count the size. Input some sample functions, which return boolean values.\n如果不指定，则只统计总样本数量。\nIf no sample function is specified, then only total sample size is counted.\n输入空字符串以结束输入。输入“-1”以清空所有样本函数。输入“0”以返回上一步。\nSubmit an empty string to cancel the input. Submit "-1" to clear all sample functions. Submit "0" to return to the last step.')
             if args.sample_funcs == None:
                 while True:
-                    sample_func_str, sample_func = define_sample_function(endpoint_version = 3)
+                    sample_func_str, sample_func = define_sample_function()
                     if sample_func_str == "":
                         break
                     elif sample_func_str == "-1":
@@ -1209,7 +1195,7 @@ async def index_traversal_main(connection: Connection) -> None: #按序遍历对
                     if sample_func_str == "":
                         break
                     else:
-                        sample_func_str, sample_func = define_sample_function(func_str = sample_func_str, endpoint_version = 3)
+                        sample_func_str, sample_func = define_sample_function(func_str = sample_func_str)
                         if sample_func_str == "-1":
                             sample_funcs_str.clear()
                             args.cli = False
@@ -1277,7 +1263,7 @@ async def history_traversal_main(connection: Connection) -> None: #从对局记�
                         print(start_info["message"])
         elif step == 2:
             print(f'第二步：请输入一个筛选对局的函数。该函数应当返回逻辑值。\nStep 2: Please input a function to filter matches. This function should return a boolean value.\n示例（Example）：\n{filter_function_example}\n输入空字符串以放弃筛选，转而保留所有对局的信息。\nSumbit an empty string to give up filtering and save all matches instead.')
-            func_str, func = define_function(endpoint_version = 1)
+            func_str, func = define_function()
         elif step == 3:
             print('第三步：请选择一个产品。\nStep 3: Please select a product.\n0\t返回第一步（Return to the first step）\n1\t英雄联盟（LoL）\n2\t云顶之弈（TFT）')
             while True:
@@ -1362,7 +1348,7 @@ async def history_traversal_main(connection: Connection) -> None: #从对局记�
             print('第七步：请选择要统计数量的样本。输入一些样本函数，这些函数返回逻辑值。\nStep 7: Please select samples to count the size. Input some sample functions, which return boolean values.\n如果不指定，则只统计总样本数量。\nIf no sample function is specified, then only total sample size is counted.\n输入空字符串以结束输入。输入“-1”以清空所有样本函数。输入“0”以返回上一步。\nSubmit an empty string to cancel the input. Submit "-1" to clear all sample functions. Submit "0" to return to the last step.')
             if args.sample_funcs == None: #在命令行未传入任何样本函数时，在程序运行时询问用户（When no sample function is passed through command line, ask the user during the program execution）
                 while True:
-                    sample_func_str, sample_func = define_sample_function(endpoint_version = 1)
+                    sample_func_str, sample_func = define_sample_function()
                     if sample_func_str == "":
                         break
                     elif sample_func_str == "-1":
@@ -1381,7 +1367,7 @@ async def history_traversal_main(connection: Connection) -> None: #从对局记�
                     if sample_func_str == "":
                         break
                     else:
-                        sample_func_str, sample_func = define_sample_function(func_str = sample_func_str, endpoint_version = 1)
+                        sample_func_str, sample_func = define_sample_function(func_str = sample_func_str)
                         if sample_func_str == "-1": #一般不会有人会往命令行里塞这种控制程序走向的字符串吧？不过如果有人想这样做，在设计上程序还是允许的（Normally there's no one who want to add such strings that control the program flow, is there? Nevertheless, if someone really wants to try, this program allows this by design）
                             sample_funcs_str.clear()
                             args.cli = False
@@ -1430,7 +1416,7 @@ async def binary_search_main(connection: Connection) -> None: #类二分搜索�
                 print("阈值函数f：存在唯一的对局序号x₀ ∈ [a, b]，使得对于任意的x < x₀，f(x)为假，且对于任意的x ≥ x₀，f(x)为真。\nThreshold function f: There exists a unique matchId x₀ ∈ [a, b] such that for any x < x₀, f(x) is false, and for any x ≥ x₀, f(x) is true.")
                 threshold_function_definition_hint_printed = True
             print(f'第二步：请输入一个阈值函数。该函数应当返回逻辑值。\nStep 2: Please input a threshold function. This function should return a boolean value.\n示例（Example）：\n{threshold_function_example}\n输入空字符串以返回上一步。\nSumbit an empty string to return to the last step.')
-            func_str, func = define_function(endpoint_version = 3)
+            func_str, func = define_function()
             if func == None:
                 step -= 2
         elif step == 3:
