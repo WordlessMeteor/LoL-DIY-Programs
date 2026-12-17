@@ -69,20 +69,20 @@ async def send_LCU_commands(connection: Connection, log: Optional[LogManager] = 
         log = LogManager()
     logInput = log.logInput
     logPrint = log.logPrint
-    logPrint("请依次输入方法、统一资源标识符、参数和请求主体（如有），以空格为分隔符：\nPlease enter the method, URI, parameters and request body (if needed), split by space:") #输入“GET /help”或者访问https://swagger.dysolix.dev/lcu以查看所有接口（Submit "GET /help" or visit "https://swagger.dysolix.dev/lcu" to view all endpoints）
+    logPrint("请依次输入方法、路径、参数和请求主体（如有），以空格为分隔符：\nPlease enter the method, path, parameters and request body (if needed), split by space:") #输入“GET /help”或者访问https://swagger.dysolix.dev/lcu以查看所有接口（Submit "GET /help" or visit "https://swagger.dysolix.dev/lcu" to view all endpoints）
     while True:
         request: str = logInput()
         tmp: list[str] = request.split()
         if len(tmp) == 2:
             method, endpoint = tmp
             if endpoint[0] != "/":
-                logPrint("统一资源标识符必须以斜杠开头！\nThe URL must start with a slash!")
+                logPrint("路径必须以斜杠开头！\nThe path must start with a slash!")
                 continue
             params = body = None
         elif len(tmp) == 3:
             method, endpoint = tmp[:2]
             if endpoint[0] != "/":
-                logPrint("统一资源标识符必须以斜杠开头！\nThe URL must start with a slash!")
+                logPrint("路径必须以斜杠开头！\nThe path must start with a slash!")
                 continue
             params: Optional[dict[str, Any]] = None
             logPrint("请求主体（Request body）：")
@@ -99,7 +99,7 @@ async def send_LCU_commands(connection: Connection, log: Optional[LogManager] = 
         elif len(tmp) == 4:
             method, endpoint = tmp[:2]
             if endpoint[0] != "/":
-                logPrint("统一资源标识符必须以斜杠开头！\nThe URL must start with a slash!")
+                logPrint("路径必须以斜杠开头！\nThe path must start with a slash!")
                 continue
             logPrint("参数（Params）：")
             while True:
@@ -135,7 +135,7 @@ async def send_LCU_commands(connection: Connection, log: Optional[LogManager] = 
                 fp.write(json.dumps(response, indent = 4, ensure_ascii = False))
             with open("temporary data.pkl", "wb") as fp:
                 pickle.dump(response, fp)
-        logPrint("请依次输入方法、统一资源标识符、参数和请求主体（如有），以空格为分隔符：\nPlease enter the method, URI, parameters and request body (if needed), split by space:")
+        logPrint("请依次输入方法、路径、参数和请求主体（如有），以空格为分隔符：\nPlease enter the method, path, parameters and request body (if needed), split by space:")
 
 async def send_SGP_commands(connection: Connection, log: Optional[LogManager] = None) -> None:
     '''
@@ -153,20 +153,20 @@ async def send_SGP_commands(connection: Connection, log: Optional[LogManager] = 
     session: SGPSession = SGPSession()
     session.setLog(log)
     await session.init(connection)
-    logPrint("请依次输入方法、统一资源标识符、参数、请求主体和请求头（如有），以空格为分隔符：\nPlease enter the method, URI, parameters, request body and request header (if needed), split by space:")
+    logPrint("请依次输入方法、路径、参数、请求主体和请求头（如有），以空格为分隔符：\nPlease enter the method, path, parameters, request body and request header (if needed), split by space:")
     while True:
         request: str = logInput()
         tmp: list[str] = request.split()
         if len(tmp) == 2:
             method, endpoint = tmp
-            if endpoint[0] != "/":
-                logPrint("统一资源标识符必须以斜杠开头！\nThe URL must start with a slash!")
+            if not endpoint.startswith(("http://", "https://")) and endpoint[0] != "/":
+                logPrint("路径必须以斜杠开头！\nThe path must start with a slash!")
                 continue
             params = body = headers = None
         elif len(tmp) == 3:
             method, endpoint = tmp[:2]
-            if endpoint[0] != "/":
-                logPrint("统一资源标识符必须以斜杠开头！\nThe URL must start with a slash!")
+            if not endpoint.startswith(("http://", "https://")) and endpoint[0] != "/":
+                logPrint("路径必须以斜杠开头！\nThe path must start with a slash!")
                 continue
             params = headers = None
             logPrint("请求主体（Request body）：")
@@ -182,8 +182,8 @@ async def send_SGP_commands(connection: Connection, log: Optional[LogManager] = 
                     break
         elif len(tmp) == 4:
             method, endpoint = tmp[:2]
-            if endpoint[0] != "/":
-                logPrint("统一资源标识符必须以斜杠开头！\nThe URL must start with a slash!")
+            if not endpoint.startswith(("http://", "https://")) and endpoint[0] != "/":
+                logPrint("路径必须以斜杠开头！\nThe path must start with a slash!")
                 continue
             headers: Optional[dict[str, str]] = None
             logPrint("参数（Params）：")
@@ -210,8 +210,8 @@ async def send_SGP_commands(connection: Connection, log: Optional[LogManager] = 
                     break
         elif len(tmp) == 5:
             method, endpoint = tmp[:2]
-            if endpoint[0] != "/":
-                logPrint("统一资源标识符必须以斜杠开头！\nThe URL must start with a slash!")
+            if not endpoint.startswith(("http://", "https://")) and endpoint[0] != "/":
+                logPrint("路径必须以斜杠开头！\nThe path must start with a slash!")
                 continue
             logPrint("参数（Params）：")
             while True:
@@ -278,7 +278,7 @@ async def send_SGP_commands(connection: Connection, log: Optional[LogManager] = 
                     fp.write(json.dumps(response, indent = 4, ensure_ascii = False))
                 with open("temporary data.pkl", "wb") as fp:
                     pickle.dump(response, fp)
-        logPrint("请依次输入方法、统一资源标识符、参数、请求主体和请求头（如有），以空格为分隔符：\nPlease enter the method, URI, parameters, request body and request header (if needed), split by space:")
+        logPrint("请依次输入方法、路径、参数、请求主体和请求头（如有），以空格为分隔符：\nPlease enter the method, path, parameters, request body and request header (if needed), split by space:")
 
 async def send_commands(connection: Connection, log: Optional[LogManager] = None) -> None:
     '''
