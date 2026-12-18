@@ -2261,7 +2261,11 @@ def generate_LoLHistory_records(LoLHistory_data: dict[str, list[Any]], LoLGame_s
             else:
                 to_append = LoLGame_summary["participants"][participantIndex][key]
         elif i <= 224:
-            if i >= 160 and i <= 173: #英雄联盟装备相关键（LoLItems-related keys）
+            if i >= 116 and i <= 121: #强化符文序号（Augment ids）
+                to_append = stats[key]
+                if to_append == 0:
+                    to_append = ""
+            elif i >= 160 and i <= 173: #英雄联盟装备相关键（LoLItems-related keys）
                 itemId: int = stats[key.split("_")[0]]
                 if itemId == 0:
                     to_append = ""
@@ -2591,6 +2595,10 @@ def generate_LoLHistory_records_sgp(LoLHistory_data: dict[str, list[Any]], LoLGa
                     to_append = stats["perks"]["styles"][0]["style"] if "perks" in stats and "styles" in stats["perks"] and len(stats["perks"]["styles"]) >= 1 else ""
                 elif i == 112: #副系序号（`perkSecondaryStyle`)
                     to_append = stats["perks"]["styles"][1]["style"] if "perks" in stats and "styles" in stats["perks"] and len(stats["perks"]["styles"]) >= 2 else ""
+                elif i >= 116 and i <= 121: #强化符文序号（Augment ids）
+                    to_append = stats[key]
+                    if to_append == 0:
+                        to_append = ""
                 elif i >= 160 and i <= 173: #英雄联盟装备相关键（LoLItems-related keys）
                     subkey: str = key.split("_")[0]
                     if subkey in stats:
@@ -3699,7 +3707,11 @@ def generate_LoLGameSummary_records(LoLGame_summary_data: dict[str, list[Any]], 
             else:
                 to_append = LoLGame_summary["participants"][participantIndex][key]
         elif i <= 224:
-            if i >= 160 and i <= 173: #英雄联盟装备相关键（LoLItems-related keys）
+            if i >= 116 and i <= 121: #强化符文序号（Augment ids）
+                to_append = stats[key]
+                if to_append == 0:
+                    to_append = ""
+            elif i >= 160 and i <= 173: #英雄联盟装备相关键（LoLItems-related keys）
                 itemId: int = stats[key.split("_")[0]]
                 if itemId == 0:
                     to_append = ""
@@ -4106,6 +4118,10 @@ def generate_LoLGameSummary_records_sgp(LoLGame_summary_data: dict[str, list[Any
                 to_append = lanes[stats["lane"]] if "lane" in stats else ""
             elif i == 103: #承受的魔法伤害（`magicalDamageTaken`）
                 to_append = stats["magicalDamageTaken"] if "magicalDamageTaken" in stats else stats["magicDamageTaken"] if "magicDamageTaken" in stats else ""
+            elif i >= 118 and i <= 123: #强化符文序号（Augment ids）
+                to_append = stats[key]
+                if to_append == 0:
+                    to_append = ""
             elif i == 131: #玩家名称（`riotIdGameName`）
                 to_append = stats["riotIdGameName"] if "riotIdGameName" in stats else stats["riotIdName"] if "riotIdName" in stats else ""
             elif i == 133: #角色定位（`role`）
