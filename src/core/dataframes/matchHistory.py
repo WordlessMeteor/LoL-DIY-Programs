@@ -2261,7 +2261,7 @@ def generate_LoLHistory_records(LoLHistory_data: dict[str, list[Any]], LoLGame_s
             else:
                 to_append = LoLGame_summary["participants"][participantIndex][key]
         elif i <= 224:
-            if i == 132: #角色绑定装备：临时应付正式服15.24版本、测试服16.1版本的情形（`roleBoundItem`: a temporary solution to handle the period when Live is v25.24 and PBE is 16.1）
+            if i == 134: #角色绑定装备：临时应付正式服15.24版本、测试服16.1版本的情形（`roleBoundItem`: a temporary solution to handle the period when Live is v25.24 and PBE is 16.1）
                 to_append = stats.get("roleBoundItem", "")
             elif i >= 160 and i <= 173: #英雄联盟装备相关键（LoLItems-related keys）
                 itemId: int = stats[key.split("_")[0]]
@@ -2560,17 +2560,17 @@ def generate_LoLHistory_records_sgp(LoLHistory_data: dict[str, list[Any]], LoLGa
                         to_append = spellId if i <= 39 else ""
                 elif i == 42: #阵营（`team_color`）
                     to_append = team_colors_int[stats["teamId"]]
-                elif i == 79: #承受的魔法伤害（`magicalDamageTaken`）
+                elif i == 81: #承受的魔法伤害（`magicalDamageTaken`）
                     to_append = stats["magicalDamageTaken"] if "magicalDamageTaken" in stats else stats["magicDamageTaken"] if "magicDamageTaken" in stats else ""
-                elif i == 81: #击杀敌方野区野怪（`neutralMinionsKilledEnemyJungle`）
+                elif i == 83: #击杀敌方野区野怪（`neutralMinionsKilledEnemyJungle`）
                     to_append = stats["totalEnemyJungleMinionsKilled"] if "totalEnemyJungleMinionsKilled" in stats else ""
-                elif i == 82: #击杀我方野区野怪（`neutralMinionsKilledTeamJungle`）
+                elif i == 84: #击杀我方野区野怪（`neutralMinionsKilledTeamJungle`）
                     to_append = stats["totalAllyJungleMinionsKilled"] if "totalAllyJungleMinionsKilled" in stats else ""
-                elif i >= 85 and i <= 108: #符文相关键（Perk related keys）
-                    if i <= 100: #主系符文相关键（Primary style's perk related keys）
-                        perkCount: int = 1 + (i - 85) // 4
+                elif i >= 87 and i <= 110: #符文相关键（Perk related keys）
+                    if i <= 102: #主系符文相关键（Primary style's perk related keys）
+                        perkCount: int = 1 + (i - 87) // 4
                         if "perks" in stats and "styles" in stats["perks"] and len(stats["perks"]["styles"]) >= 1 and "selections" in stats["perks"]["styles"][0] and len(stats["perks"]["styles"][0]["selections"]) >= perkCount:
-                            remainder: int = (i - 85) % 4
+                            remainder: int = (i - 87) % 4
                             perk: dict[str, int] = stats["perks"]["styles"][0]["selections"][perkCount - 1]
                             if remainder == 0: #符文序号相关键（PerkId related keys）
                                 to_append = perk["perk"]
@@ -2579,9 +2579,9 @@ def generate_LoLHistory_records_sgp(LoLHistory_data: dict[str, list[Any]], LoLGa
                         else:
                             to_append = ""
                     else: #副系符文（Secondary style's perk related keys）
-                        perkCount: int = 1 + (i - 101) // 4
+                        perkCount: int = 1 + (i - 103) // 4
                         if "perks" in stats and "styles" in stats["perks"] and len(stats["perks"]["styles"]) >= 1 and "selections" in stats["perks"]["styles"][1] and len(stats["perks"]["styles"][0]["selections"]) >= perkCount:
-                            remainder: int = (i - 101) % 4
+                            remainder: int = (i - 103) % 4
                             perk: dict[str, int] = stats["perks"]["styles"][1]["selections"][perkCount - 1]
                             if remainder == 0: #符文序号相关键（PerkId related keys）
                                 to_append = perk["perk"]
@@ -2589,11 +2589,11 @@ def generate_LoLHistory_records_sgp(LoLHistory_data: dict[str, list[Any]], LoLGa
                                 to_append = perk[f"var{remainder}"]
                         else:
                             to_append = ""
-                elif i == 109: #主系序号（`perkPrimaryStyle`）
+                elif i == 111: #主系序号（`perkPrimaryStyle`）
                     to_append = stats["perks"]["styles"][0]["style"] if "perks" in stats and "styles" in stats["perks"] and len(stats["perks"]["styles"]) >= 1 else ""
-                elif i == 110: #副系序号（`perkSecondaryStyle`)
+                elif i == 112: #副系序号（`perkSecondaryStyle`)
                     to_append = stats["perks"]["styles"][1]["style"] if "perks" in stats and "styles" in stats["perks"] and len(stats["perks"]["styles"]) >= 2 else ""
-                elif i == 132: #角色绑定装备：临时应付正式服15.24版本、测试服16.1版本的情形（`roleBoundItem`: a temporary solution to handle the period when Live is v25.24 and PBE is 16.1）
+                elif i == 134: #角色绑定装备：临时应付正式服15.24版本、测试服16.1版本的情形（`roleBoundItem`: a temporary solution to handle the period when Live is v25.24 and PBE is 16.1）
                     to_append = stats.get("roleBoundItem", "")
                 elif i >= 160 and i <= 173: #英雄联盟装备相关键（LoLItems-related keys）
                     subkey: str = key.split("_")[0]
@@ -3703,7 +3703,7 @@ def generate_LoLGameSummary_records(LoLGame_summary_data: dict[str, list[Any]], 
             else:
                 to_append = LoLGame_summary["participants"][participantIndex][key]
         elif i <= 224:
-            if i == 132: #角色绑定装备：临时应付正式服15.24版本、测试服16.1版本的情形（`roleBoundItem`: a temporary solution to handle the period when Live is v25.24 and PBE is 16.1）
+            if i == 134: #角色绑定装备：临时应付正式服15.24版本、测试服16.1版本的情形（`roleBoundItem`: a temporary solution to handle the period when Live is v25.24 and PBE is 16.1）
                 to_append = stats.get("roleBoundItem", "")
             elif i >= 160 and i <= 173: #英雄联盟装备相关键（LoLItems-related keys）
                 itemId: int = stats[key.split("_")[0]]
