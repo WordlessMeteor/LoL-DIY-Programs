@@ -2261,9 +2261,7 @@ def generate_LoLHistory_records(LoLHistory_data: dict[str, list[Any]], LoLGame_s
             else:
                 to_append = LoLGame_summary["participants"][participantIndex][key]
         elif i <= 224:
-            if i == 134: #角色绑定装备：临时应付正式服15.24版本、测试服16.1版本的情形（`roleBoundItem`: a temporary solution to handle the period when Live is v25.24 and PBE is 16.1）
-                to_append = stats.get("roleBoundItem", "")
-            elif i >= 160 and i <= 173: #英雄联盟装备相关键（LoLItems-related keys）
+            if i >= 160 and i <= 173: #英雄联盟装备相关键（LoLItems-related keys）
                 itemId: int = stats[key.split("_")[0]]
                 if itemId == 0:
                     to_append = ""
@@ -2593,8 +2591,6 @@ def generate_LoLHistory_records_sgp(LoLHistory_data: dict[str, list[Any]], LoLGa
                     to_append = stats["perks"]["styles"][0]["style"] if "perks" in stats and "styles" in stats["perks"] and len(stats["perks"]["styles"]) >= 1 else ""
                 elif i == 112: #副系序号（`perkSecondaryStyle`)
                     to_append = stats["perks"]["styles"][1]["style"] if "perks" in stats and "styles" in stats["perks"] and len(stats["perks"]["styles"]) >= 2 else ""
-                elif i == 134: #角色绑定装备：临时应付正式服15.24版本、测试服16.1版本的情形（`roleBoundItem`: a temporary solution to handle the period when Live is v25.24 and PBE is 16.1）
-                    to_append = stats.get("roleBoundItem", "")
                 elif i >= 160 and i <= 173: #英雄联盟装备相关键（LoLItems-related keys）
                     subkey: str = key.split("_")[0]
                     if subkey in stats:
@@ -3703,9 +3699,7 @@ def generate_LoLGameSummary_records(LoLGame_summary_data: dict[str, list[Any]], 
             else:
                 to_append = LoLGame_summary["participants"][participantIndex][key]
         elif i <= 224:
-            if i == 134: #角色绑定装备：临时应付正式服15.24版本、测试服16.1版本的情形（`roleBoundItem`: a temporary solution to handle the period when Live is v25.24 and PBE is 16.1）
-                to_append = stats.get("roleBoundItem", "")
-            elif i >= 160 and i <= 173: #英雄联盟装备相关键（LoLItems-related keys）
+            if i >= 160 and i <= 173: #英雄联盟装备相关键（LoLItems-related keys）
                 itemId: int = stats[key.split("_")[0]]
                 if itemId == 0:
                     to_append = ""
