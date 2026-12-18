@@ -14,7 +14,7 @@ from src.localization.languages.zh_CN import gameTypes_history
 #=============================================================================
 # 作者（Author）：          WordlessMeteor
 # 主页（Home page）：       https://github.com/WordlessMeteor/LoL-DIY-Programs/
-# 更新（Last update）：     2026/08/17
+# 更新（Last update）：     2026/12/18
 #=============================================================================
 
 #-----------------------------------------------------------------------------
@@ -50,10 +50,10 @@ def sort_match_metadata(data: dict[str, Any], product: str, info_type: Literal["
     :param data: 对局信息。可以是对局概要或者时间轴。<br>Match information, which may be match summary or timeline.
     
         对局概要可以通过以下SGP接口获取：<br>Match summary can be obtained through the following SGP endpoint:
-        - `GET /match-history-query/v3/product/{product}/matchId/{match_id}/summary`
+        - `GET /match-history-query/v1/products/{product}/{match_id}/SUMMARY`
         
         对局时间轴可以通过以下SGP接口获取：<br>Match timeline can be obtained through the following SGP endpoint:
-        - `GET /match-history-query/v3/product/{product}/matchId/{match_id}/details`
+        - `GET /match-history-query/v1/products/{product}/{match_id}/DETAILS`
     :type data: dict[str, Any]
     :param product: 游戏产品名。有以下取值：<br>Game product name, which has the following values:
     
@@ -68,61 +68,62 @@ def sort_match_metadata(data: dict[str, Any], product: str, info_type: Literal["
     :return: 元数据。<br>Metadata.
     :rtype: dict[str, Any]
     '''
-    result: dict[str, Any] = {"gameId": data["gameId"]}
+    data_json: dict[str, Any] = data["json"]
+    result: dict[str, Any] = {"gameId": data_json["gameId"]}
     if product == "LoL":
         if info_type == "summary":
             #对局版本（Game version）
-            gameVersion: str = data["gameVersion"]
+            gameVersion: str = data_json["gameVersion"]
             result["gameVersion"] = gameVersion
             #游戏模式（Game mode）
-            queueId: int = data["queueId"]
+            queueId: int = data_json["queueId"]
             if queueId in gameQueues:
                 gameModeName: str = gameQueues[queueId]["name"]
             else:
-                gameModeName = gamemodes[data["gameMode"]]["zh_CN"]
+                gameModeName = gamemodes[data_json["gameMode"]]["zh_CN"]
             result["gameModeName"] = gameModeName
             #地图序号（MapId）
-            mapId: int = data["mapId"]
+            mapId: int = data_json["mapId"]
             mapName: str = "%s（%s）" %(gamemaps[mapId]["zh_CN"], gamemaps[mapId]["en_US"])
             if mapId == 12:
-                if "mapskin_ha_crepe" in data["gameModeMutators"]:
+                if "mapskin_ha_crepe" in data_json["gameModeMutators"]:
                     mapName = "进步之桥（Bridge of Progress）"
-                elif "mapskin_map12_bloom" in data["gameModeMutators"]:
+                elif "mapskin_map12_bloom" in data_json["gameModeMutators"]:
                     mapName = "莲华栈桥（Koeshin's Crossing）"
-                elif "mapskin_ha_bilgewater" in data["gameModeMutators"]:
+                elif "mapskin_ha_bilgewater" in data_json["gameModeMutators"]:
                     mapName = "屠夫之桥（Butcher's Bridge）"
-                elif "mapskin_map12_jade" in data["gameModeMutators"]:
+                elif "mapskin_map12_jade" in data_json["gameModeMutators"]:
                     mapName = "召唤师峡谷？（SR?）"
                 else:
                     mapName = "嚎哭深渊（Howling Abyss）"
             result["map"] = mapName
             #游戏类型（Game type）
-            gameType: str = gameTypes_history[data["gameType"]]
+            gameType: str = gameTypes_history[data_json["gameType"]]
             result["gameType"] = gameType
             #对局创建时间戳（Game creation）
-            gameCreation: int = data["gameCreation"]
+            gameCreation: int = data_json["gameCreation"]
             gameCreationTime: str = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(gameCreation / 1000))
             result["gameCreationDate"] = gameCreationTime
             #持续时间（Game duration）
-            gameDuration: int | float = data["gameDuration"]
+            gameDuration: int | float = data_json["gameDuration"]
             gameDuration_norm: str = "%d:%02d" %(gameDuration // 60, gameDuration % 60)
             result["gameDuration"] = gameDuration_norm
         elif info_type == "details":
             #对局结束时间戳（Game end timestamp）
-            gameEnd = data["frames"][-1]["events"][-1]["realTimestamp"] #正常对局的最后一个记录帧的最后一个事件必定是“GAME_END”（The last event of the last participant frame of a normal game must be "GAME_END"）
+            gameEnd = data_json["frames"][-1]["events"][-1]["realTimestamp"] #正常对局的最后一个记录帧的最后一个事件必定是“GAME_END”（The last event of the last participant frame of a normal game must be "GAME_END"）
             gameEndTime = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(gameEnd / 1000))
             result["gameEndTime"] = gameEndTime
             #持续时间（Game duration）
-            gameDuration = data["frames"][-1]["events"][-1]["timestamp"] / 1000
+            gameDuration = data_json["frames"][-1]["events"][-1]["timestamp"] / 1000
             gameDuration_norm = "%d:%02d" %(gameDuration // 60, gameDuration % 60)
             result["gameDuration"] = gameDuration_norm
     else:
         if info_type == "summary":
             #对局版本（Game version）
-            gameVersion: str = data["game_version"]
+            gameVersion: str = data_json["game_version"]
             result["gameVersion"] = gameVersion
             #游戏模式（Game mode）
-            queueId: int = data["queue_id"]
+            queueId: int = data_json["queue_id"]
             if queueId in gameQueues:
                 gameModeName: str = gameQueues[queueId]["name"]
             else:
@@ -131,15 +132,15 @@ def sort_match_metadata(data: dict[str, Any], product: str, info_type: Literal["
             #地图序号（MapId）
             result["map"] = "聚点危机（Convergence）"
             #游戏类型（Game type）
-            gameType: str = data["tft_game_type"]
+            gameType: str = data_json["tft_game_type"]
             result["gameType"] = gameType
-            if "gameCreation" in data:
+            if "gameCreation" in data_json:
                 #对局创建时间戳（Game creation）
-                gameCreation: int = data["gameCreation"]
+                gameCreation: int = data_json["gameCreation"]
                 gameCreationTime: str = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(gameCreation / 1000))
                 result["gameCreationDate"] = gameCreationTime
             #持续时间（Game duration）
-            gameDuration: int | float = data["game_length"]
+            gameDuration: int | float = data_json["game_length"]
             gameDuration_norm: str = "%d:%02d" %(gameDuration // 60, gameDuration % 60)
             result["gameDuration"] = gameDuration_norm
     return result
@@ -181,7 +182,7 @@ async def replayDownloader(connection: Connection, matchId: int, use_sgp: bool) 
     status, game_summary = await get_game_summary_sgp(connection, sgpSession, match_id, skipTFT = True, endpoint_version = 3)
     if status == 200:
         summary_got = True
-        product: str = "TFT" if game_summary["mapId"] == 22 else "LoL"
+        product: str = "TFT" if "json" in game_summary and game_summary["json"]["mapId"] == 22 else "LoL"
     else: #黑色玫瑰大区对局序号为8595461971的对局的概要损坏，但是时间轴正常。这是一把瑞天帝（The summary of match HN10-8595461971 is corrupted, but the timeline is fine. This is a match of Ryze, the god）
         product = "LoL" #如果正常获取时间轴信息，则该对局一定是一场英雄联盟对局，因为云顶之弈对局没有时间轴；如果时间轴信息获取失败，那么在无法获取对局产品名的情况下，默认设置为英雄联盟（If the timeline information is successfully fetched, then this match must be a LoL match, because TFT games don't have timeline data. If the timeline information fails to be fetched, then the product can't be determined and thus set as the default value - LoL）
         status, game_timeline = await get_game_timeline_sgp(connection, sgpSession, match_id, checkTFT = False, endpoint_version = 3)
