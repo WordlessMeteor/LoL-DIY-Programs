@@ -144,20 +144,27 @@ async def get_matchIds_sgp(connection: Connection, sgpSession: SGPSession, puuid
             # logPrint("正在获取第%d/%d批对局序号……\nFetching matchId Batch %d / %d ..." %(i + 1, math.ceil(count / batch), i + 1, math.ceil(count / batch)))
             while True:
                 error_count += 1
-                matchIds_slice: list[str] | dict[str, Any] = (await sgpSession.request(connection, "GET", match_history_uri, verbose = verbose)).json()
-                if error_count > retry:
-                    logPrint("对局序号获取失败！请等待官方修复对局记录服务！\nMatchId capture failure! Please wait for Tencent to fix the match history service!", verbose = verbose)
+                matchIds_slice_response: requests.Response = await sgpSession.request(connection, "GET", match_history_uri, verbose = verbose)
+                try:
+                    matchIds_slice: list[str] | dict[str, Any] = matchIds_slice_response.json()
+                except requests.exceptions.JSONDecodeError:
+                    logPrint("对局序号获取失败！请检查系统网络状况和代理设置。\nMatchId fetch failure! Please check the system network condition and proxy configuration.", verbose = verbose)
                     stop = True
                     break
-                if isinstance(matchIds_slice, list) and all(map(lambda x: isinstance(x, str), matchIds_slice)):
-                    matchId_get = True
-                    if len(matchIds_slice) < gameCount: #表明已经到了尽头（Meaning the end is reached）
-                        stop = True
-                    matchIds += list(map(lambda x: int(x.split("_")[1]), matchIds_slice))
-                    break
                 else:
-                    logPrint(matchIds_slice, verbose = verbose)
-                    logPrint(f"正在进行第{error_count}次尝试……\nTimes tried: No. {error_count} ...", verbose = verbose)
+                    if error_count > retry:
+                        logPrint("对局序号获取失败！请等待官方修复对局记录服务！\nMatchId capture failure! Please wait for Tencent to fix the match history service!", verbose = verbose)
+                        stop = True
+                        break
+                    if isinstance(matchIds_slice, list) and all(map(lambda x: isinstance(x, str), matchIds_slice)):
+                        matchId_get = True
+                        if len(matchIds_slice) < gameCount: #表明已经到了尽头（Meaning the end is reached）
+                            stop = True
+                        matchIds += list(map(lambda x: int(x.split("_")[1]), matchIds_slice))
+                        break
+                    else:
+                        logPrint(matchIds_slice, verbose = verbose)
+                        logPrint(f"正在进行第{error_count}次尝试……\nTimes tried: No. {error_count} ...", verbose = verbose)
             if stop:
                 break
         #当`i * batch == count`时，当前切片是0场对局，此时不需要再去调用接口（When `i * batch == count`, the current slice has 0 match, when the API doesn't neet to be called）
@@ -224,20 +231,27 @@ async def get_matchSummary_sgp(connection: Connection, sgpSession: SGPSession, p
             logPrint("正在获取第%d/%d批对局记录……\nFetching match history batch %d / %d ..." %(i + 1, math.ceil(count / batch_size), i + 1, math.ceil(count / batch_size)), verbose = verbose)
             while True:
                 error_count += 1
-                matchSummary_slice: dict[str, list[dict[str, Any]]] = (await sgpSession.request(connection, "GET", match_history_uri, verbose = verbose)).json()
-                if error_count > retry:
-                    logPrint("对局记录获取失败！请等待官方修复对局记录服务！\nMatch history capture failure! Please wait for Tencent to fix the match history service!", verbose = verbose)
+                matchSummary_slice_response: requests.Response = await sgpSession.request(connection, "GET", match_history_uri, verbose = verbose)
+                try:
+                    matchSummary_slice: dict[str, list[dict[str, Any]]] = matchSummary_slice_response.json()
+                except requests.exceptions.JSONDecodeError:
+                    logPrint("对局记录获取失败！请检查系统网络状况和代理设置。\nMatch history fetch failure! Please check the system network condition and proxy configuration.", verbose = verbose)
                     stop = True
                     break
-                if "games" in matchSummary_slice:
-                    matchSummary_get = True
-                    if len(matchSummary_slice["games"]) < gameCount:
-                        stop = True
-                    matchSummary["games"] += matchSummary_slice["games"]
-                    break
                 else:
-                    logPrint(matchSummary_slice, verbose = verbose)
-                    logPrint(f"正在进行第{error_count}次尝试……\nTimes tried: No. {error_count} ...", verbose = verbose)
+                    if error_count > retry:
+                        logPrint("对局记录获取失败！请等待官方修复对局记录服务！\nMatch history capture failure! Please wait for Tencent to fix the match history service!", verbose = verbose)
+                        stop = True
+                        break
+                    if "games" in matchSummary_slice:
+                        matchSummary_get = True
+                        if len(matchSummary_slice["games"]) < gameCount:
+                            stop = True
+                        matchSummary["games"] += matchSummary_slice["games"]
+                        break
+                    else:
+                        logPrint(matchSummary_slice, verbose = verbose)
+                        logPrint(f"正在进行第{error_count}次尝试……\nTimes tried: No. {error_count} ...", verbose = verbose)
             if stop:
                 break
     return (matchSummary_get, matchSummary)
@@ -303,20 +317,27 @@ async def get_matchDetails_sgp(connection: Connection, sgpSession: SGPSession, p
             logPrint("正在获取第%d/%d批对局时间轴……\nFetching match details batch %d / %d ..." %(i + 1, math.ceil(count / batch_size), i + 1, math.ceil(count / batch_size)))
             while True:
                 error_count += 1
-                matchDetails_slice: dict[str, list[dict[str, Any]]] = (await sgpSession.request(connection, "GET", match_history_uri, verbose = verbose)).json()
-                if error_count > retry:
-                    logPrint("对局时间轴获取失败！请等待官方修复对局记录服务！\nMatch details capture failure! Please wait for Tencent to fix the match history service!", verbose = verbose)
+                matchDetails_slice_response: requests.Response = await sgpSession.request(connection, "GET", match_history_uri, verbose = verbose)
+                try:
+                    matchDetails_slice: dict[str, list[dict[str, Any]]] = matchDetails_slice_response.json()
+                except requests.exceptions.JSONDecodeError:
+                    logPrint("对局时间轴获取失败！请检查系统网络状况和代理设置。\nMatch details fetch failure! Please check the system network condition and proxy configuration.", verbose = verbose)
                     stop = True
                     break
-                if "games" in matchDetails_slice:
-                    matchDetails_get = True
-                    if len(matchDetails_slice["games"]) < gameCount:
-                        stop = True
-                    matchDetails["games"] += matchDetails_slice["games"]
-                    break
                 else:
-                    logPrint(matchDetails_slice, verbose = verbose)
-                    logPrint(f"正在进行第{error_count}次尝试……\nTimes tried: No. {error_count} ...", verbose = verbose)
+                    if error_count > retry:
+                        logPrint("对局时间轴获取失败！请等待官方修复对局记录服务！\nMatch details capture failure! Please wait for Tencent to fix the match history service!", verbose = verbose)
+                        stop = True
+                        break
+                    if "games" in matchDetails_slice:
+                        matchDetails_get = True
+                        if len(matchDetails_slice["games"]) < gameCount:
+                            stop = True
+                        matchDetails["games"] += matchDetails_slice["games"]
+                        break
+                    else:
+                        logPrint(matchDetails_slice, verbose = verbose)
+                        logPrint(f"正在进行第{error_count}次尝试……\nTimes tried: No. {error_count} ...", verbose = verbose)
             if stop:
                 break
     return (matchDetails_get, matchDetails)

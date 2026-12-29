@@ -29,7 +29,7 @@ use_sgp: bool = args.lol_api == "sgp"
 # 作者（Author）：          WordlessMeteor
 # 主页（Home page）：       https://github.com/WordlessMeteor/LoL-DIY-Programs/
 # 鸣谢（Acknowledgement）： XHXIAIEIN, Awesome丶ABC
-# 更新（Last update）：     2026/12/16
+# 更新（Last update）：     2026/12/29
 #=============================================================================
 
 #-----------------------------------------------------------------------------
@@ -1982,11 +1982,17 @@ async def detect_dodged_champSelect(connection: Connection, infos: Optional[dict
         infos = {}
     #检测前先清理已经存在的对局记录的英雄选择会话缓存（Before detection, clear the champ select sessions whose corresponding matches are already in the history）
     current_info: dict[str, Any] = await (await connection.request("GET", "/lol-summoner/v1/current-summoner")).json()
-    recent_LoLMatch_ids: list[str] = await sgpSession.request(connection, "GET", f"/match-history-query/v1/products/lol/player/%s?startIndex=0&count=500" %(current_info["puuid"]))
-    if isinstance(recent_LoLMatch_ids, list):
-        recent_LoLMatchIds: list[int] = list(map(lambda x: int(x.split("_")[1], recent_LoLMatch_ids)))
+    recent_LoLMatch_ids_response: requests.Response = await sgpSession.request(connection, "GET", f"/match-history-query/v1/products/lol/player/%s?startIndex=0&count=500" %(current_info["puuid"]))
+    try:
+        recent_LoLMatch_ids: Any = recent_LoLMatch_ids_response.json()
+    except requests.exceptions.JSONDecodeError:
+        logPrint("近期对局序号列表获取失败！请检查系统网络状况和代理设置。\nRecent matchId list fetch failure! Please check the system network condition and proxy configuration.")
+        recent_LoLMatchIds: list[int] = []
     else:
-        recent_LoLMatchIds = []
+        if isinstance(recent_LoLMatch_ids, list):
+            recent_LoLMatchIds: list[int] = list(map(lambda x: int(x.split("_")[1], recent_LoLMatch_ids)))
+        else:
+            recent_LoLMatchIds = []
     expired_session_matchIds: list[int] = []
     for matchId in champ_select_session_cache:
         if matchId in set(recent_LoLMatchIds):

@@ -35,7 +35,7 @@ args: argparse.Namespace = parser.parse_args()
 # 作者（Author）：          WordlessMeteor
 # 主页（Home page）：       https://github.com/WordlessMeteor/LoL-DIY-Programs/
 # 鸣谢（Acknowledgement）： XHXIAIEIN & AwesomeABC
-# 更新（Last update）：     2026/12/17
+# 更新（Last update）：     2026/12/29
 #=============================================================================
 
 #-----------------------------------------------------------------------------
@@ -3023,27 +3023,32 @@ async def spectate(connection: Connection) -> None:
                         spectatorKey_got = True
                 else: #如果不是好友，则通过gsm接口查询玩家对战信息（If it's not, then search for this player's game information through gsm endpoint）
                     # gsm_spectate_info: dict[str, Any] = (await sgpSession.request(connection, "GET", f"/gsm/v1/ledge/spectator/region/{platformId}/puuid/{spectate_puuid}")).json()
-                    gsm_spectate_info: dict[str, Any] = (await sgpSession.request(connection, "GET", f"/gsm/v1/ledge/region/{platformId}/puuid/{spectate_puuid}")).json()
-                    if "errorCode" in gsm_spectate_info:
-                        logPrint(gsm_spectate_info)
-                        if gsm_spectate_info["httpStatus"] == 401 and gsm_spectate_info["message"] == "Access denied for specified puuid.":
-                            logPrint("拒绝访问。\nAccess denied.")
-                        elif gsm_spectate_info["httpStatus"] == 404 and gsm_spectate_info["message"] == "Player was not found":
-                            logPrint("该玩家未在游戏中。\nThis player isn't in a game currently.")
-                        elif gsm_spectate_info["httpStatus"] == 400 and gsm_spectate_info["message"] == "Game is not able to be spectated":
-                            logPrint("现在还不能观战这个游戏类型，或者这个自定义对局未对观战者开放。\nThis game type cannot be spectated right now, or this custom game is not open to spectators.")
-                        elif gsm_spectate_info["httpStatus"] == 409 and gsm_spectate_info["message"] == "Spectator APIs are disabled in the GSM":
+                    gsm_spectate_info_response: Any = await sgpSession.request(connection, "GET", f"/gsm/v1/ledge/region/{platformId}/puuid/{spectate_puuid}")
+                    try:
+                        gsm_spectate_info: dict[str, Any] = gsm_spectate_info_response.json()
+                    except requests.exceptions.JSONDecodeError:
+                        logPrint("玩家对战信息获取失败！请检查系统网络状况和代理设置。\nPlayer game information fetch failure! Please check the system network condition and proxy configuration.")
+                    else:
+                        if "errorCode" in gsm_spectate_info:
+                            logPrint(gsm_spectate_info)
+                            if gsm_spectate_info["httpStatus"] == 401 and gsm_spectate_info["message"] == "Access denied for specified puuid.":
+                                logPrint("拒绝访问。\nAccess denied.")
+                            elif gsm_spectate_info["httpStatus"] == 404 and gsm_spectate_info["message"] == "Player was not found":
+                                logPrint("该玩家未在游戏中。\nThis player isn't in a game currently.")
+                            elif gsm_spectate_info["httpStatus"] == 400 and gsm_spectate_info["message"] == "Game is not able to be spectated":
+                                logPrint("现在还不能观战这个游戏类型，或者这个自定义对局未对观战者开放。\nThis game type cannot be spectated right now, or this custom game is not open to spectators.")
+                            elif gsm_spectate_info["httpStatus"] == 409 and gsm_spectate_info["message"] == "Spectator APIs are disabled in the GSM":
+                                logPrint("当前大区不支持通过玩家通用唯一识别码获取观战密钥。请在客户端内右键点击一名好友观战。\nThis server doesn't support obtaining spectator key from puuid. Please right click on a friend to spectate it in the League Client.")
+                            else:
+                                logPrint("确定该玩家观战信息时出现了一个错误。\nAn error occurred when the program was trying to determine this player's spectate information.")
+                        elif gsm_spectate_info == {"status": {"message": "Method Not Allowed", "status_code": 405}}:
                             logPrint("当前大区不支持通过玩家通用唯一识别码获取观战密钥。请在客户端内右键点击一名好友观战。\nThis server doesn't support obtaining spectator key from puuid. Please right click on a friend to spectate it in the League Client.")
                         else:
-                            logPrint("确定该玩家观战信息时出现了一个错误。\nAn error occurred when the program was trying to determine this player's spectate information.")
-                    elif gsm_spectate_info == {"status": {"message": "Method Not Allowed", "status_code": 405}}:
-                        logPrint("当前大区不支持通过玩家通用唯一识别码获取观战密钥。请在客户端内右键点击一名好友观战。\nThis server doesn't support obtaining spectator key from puuid. Please right click on a friend to spectate it in the League Client.")
-                    else:
-                        dropInSpectateGameId = gsm_spectate_info["playerCredentials"]["gameId"]
-                        gameQueueType = gsm_spectate_info["playerCredentials"]["queueType"]
-                        allowObserveMode = "AllAllowed"
-                        spectatorKey: str = gsm_spectate_info["playerCredentials"]["spectatorKey"]
-                        spectatorKey_got = True
+                            dropInSpectateGameId = gsm_spectate_info["playerCredentials"]["gameId"]
+                            gameQueueType = gsm_spectate_info["playerCredentials"]["queueType"]
+                            allowObserveMode = "AllAllowed"
+                            spectatorKey: str = gsm_spectate_info["playerCredentials"]["spectatorKey"]
+                            spectatorKey_got = True
                 #如果gsm接口失效，则要求用户自行输入观战密钥（If the gsm endpoint doesn't work, as the user to provide the spectatorKey）
                 if not spectatorKey_got:
                     logPrint('''如果您能够获取该玩家的观战密钥的话，您可以在下方输入观战密钥。不输入任何内容以放弃观战。\nIf you can access this player's spectatorKey, please input it below. Enter nothing to quit spectating.''')
