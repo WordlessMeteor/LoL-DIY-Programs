@@ -266,6 +266,9 @@ async def send_SGP_commands(connection: Connection, log: Optional[LogManager] = 
                     with open("temporary data.bin", "wb") as fp:
                         fp.write(content)
                     logPrint('解析文本内容时出现了一个编码错误。内容已经以二进制方式进行存储。\nA UnicodeDecodeError occurred when the program was trying to resolve the text. The content has been saved into "temporary data.bin" in binary mode.')
+                except AttributeError: #'NoneType' object has no attribute 'decode'
+                    # logPrint("响应内容为空。\nThe response is empty.")
+                    logPrint()
                 else:
                     logPrint(f"响应内容（Response content）：\n{text}")
                     with open("temporary data.json", "w") as fp:
